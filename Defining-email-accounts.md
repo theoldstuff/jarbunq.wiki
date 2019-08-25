@@ -1,0 +1,1 @@
+If you wish to parse emails and act upon them, you'll need first to define your email accounts on the settings.
