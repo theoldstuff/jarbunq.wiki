@@ -1,0 +1,1 @@
+Custom email actions can be created as Typescript or Javascript files on the folder /src/email-actions.
