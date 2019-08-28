@@ -22,3 +22,4 @@ The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) mod
 | rules[].action | Filename of an existing .ts action file under /src/email-actions |
 | rules[].from | The "from" address that should trigger this rule |
 | rules[].subject | Subject must contain this string to trigger this rule |
+| strava.accessToken | Your personal access token for the Strava API |
