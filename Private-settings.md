@@ -1,9 +1,5 @@
 The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) module to handle its configuration, and you'll use the `settings.private.json` file to store all your custom settings for the service. 
 
-## Essential settings
-
-### bunq
-
 | key | value |
 | --- | ----- |
 | bunq.api.clientId | The client ID of your bunq OAuth2 app |
