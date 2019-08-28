@@ -1,0 +1,1 @@
+* [Home](https://github.com/igoramadas/bunq-assistant/wiki)
