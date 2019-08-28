@@ -4,7 +4,7 @@ The very first step is to download bunq Assistant to the environment where you p
 
 Or if for some reason you can't use GIT, then simply download the [ZIP file](https://github.com/igoramadas/bunq-assistant/archive/master.zip) and unpack it on the desired folder.
 
-### Your private settings
+### Creating your private settings
 
 Make a copy of the `settings.private.json.sample` and name it `settings.private.json`. This is the file where you'll later define all the settings to customise the service to your needs.
 
