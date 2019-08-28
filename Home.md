@@ -1,4 +1,9 @@
 Welcome to the bunq Assistant Wiki!
 
-Here you can find a step-by-step guide to install, configure and get the service running on your system (or wherever you decide to run it). So let's get to business...
+On the right side bar you can find all the relevant links to download, install, setup and customize the bunq Assistant. I'm considering that
 
+1. You're familiar with Node.js development
+2. You've heard of TypeScript before
+3. Screenshots provided here are for the Android bunq app
+
+You can start by [downloading the code](https://github.com/igoramadas/bunq-assistant/wiki/Downloading-the-code)...
