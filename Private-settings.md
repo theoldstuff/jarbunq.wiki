@@ -1,11 +1,13 @@
 The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration, splitting them into a couple of files:
 
-- settings.json General settings shared accross all environments
-- settings.development.json Development and test settings only
-- settings.production.json Production settings only
-- **settings.private.json** Your private settings - this is where you'll make 99% of your customisations
+- [settings.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.json) - General settings shared accross all environments
+- [settings.development.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.development.json) - Development and test settings only
+- [settings.production.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.production.json) - Production settings only
+- **settings.private.json** - This is where you'll make your customisations
 
 Some of these fields are optional, depending on which features you want to enable. For instance if you're not interested on the Strava mileage savings, simply leave the `strava.accessToken` undefined. If you don't set the SMTP details, then no email notifications will be sent.
+
+Below you'll find the relevant settings that you might want to change. You can also find detailed descriptions on the settings files themselves.
 
 | key | value |
 | --- | ----- |
