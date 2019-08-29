@@ -1,4 +1,4 @@
-Before you proceed with the actual setup of the bunq Assistant itself, you should prepare your bunq account with some basic OAuth 2 settings.
+Before you proceed with the actual setup of the bunq Assistant itself, you'll need to get your OAuth2 credentials and an API key from bunq.
 
 ### OAuth2 credentials
 
