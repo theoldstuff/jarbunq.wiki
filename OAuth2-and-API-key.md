@@ -6,12 +6,12 @@ Before you proceed with the actual setup of the bunq Assistant itself, you'll ne
 2. Now go to the Developers section [(screenshot)](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/docs/screenshots/security-developers.png)
 3. Now go to the OAuth section [(screenshot)](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/docs/screenshots/oauth-apikeys.png)
 4. On the OAuth section, add "https://<span></span>bunq.local:8833/auth/callback" as a redirect URL and confirm [(screenshot)](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/docs/screenshots/oauth-settings.png)
-    1. If you wish to host the service on the cloud, you'll also need to add the redirect URL pointing to the 
-       cloud instance by changing the hostname and port but keeping the /auth/callback path
+    - If you wish to host the service on the cloud, you'll also need to add the redirect URL pointing to the 
+      cloud instance by changing the hostname and port but keeping the /auth/callback path
 5. Once you have added the redirect URL, tap on "SHOW CLIENT DETAILS" and copy the client details to the clipboard, or share to yourself via a secure channel (email, personal Google Keep, etc)
 6. Now open the `settings.private.json` and edit the fields bunq > api > "clientId" and "clientSecret", pasting the values copied from the client details on the previous step
-    1. If you don't have this file yet on the application root, simply make a copy of 
-       `settings.private.json.sample` and rename it
+    - If you don't have this file yet on the application root, simply make a copy of 
+      `settings.private.json.sample` and rename it
 
 ### API key
 
