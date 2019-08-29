@@ -15,8 +15,12 @@ Below you'll find the relevant settings that you might want to change. You can a
 | bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app |
 | bunq.api.key | Required, your personal API key from bunq |
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) |
+| bunq.accounts.main | Alias of your main account where funds are taken |
+| bunq.accounts.amazon | Alias of the Amazon credit card account |
+| bunq.accounts.strava | Alias of the account to where strava-savings payments should be made |
+| bunq.disablePayments | Set to true to disable payments altogether |
 | email.from | The "from" address of emails sent by the server |
-| email.to | The default destination address of emails sent, usually it is your own email |
+| email.to | The default destination address of emails sent |
 | email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com |
 | email.smtp.port | Hostname of the SMTP server, ie. 465 |
 | email.smtp.secure | Set true to use SSL, otherwise false, ie. true if using Gmail |
@@ -33,3 +37,6 @@ Below you'll find the relevant settings that you might want to change. You can a
 | rules[].from | The "from" address that should trigger this rule |
 | rules[].subject | Subject must contain this string to trigger this rule |
 | strava.accessToken | Your personal access token for the Strava API |
+| strava.payments.pricePerKm | How much you want to save for each kilometer |
+| strava.payments.interval | Default is "weekly" on Mondays, can also set do "daily" |
+| strava.payments.time | Time when the transfer should be made
