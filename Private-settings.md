@@ -1,12 +1,17 @@
-The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) module to handle its configuration, and you'll use the `settings.private.json` file to store all your custom settings for the service.
+The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration, splitting them into a couple of files:
+
+- settings.json General settings shared accross all environments
+- settings.development.json Development and test settings only
+- settings.production.json Production settings only
+- **settings.private.json** Your private settings - this is where you'll make 99% of your customisations
 
 Some of these fields are optional, depending on which features you want to enable. For instance if you're not interested on the Strava mileage savings, simply leave the `strava.accessToken` undefined. If you don't set the SMTP details, then no email notifications will be sent.
 
 | key | value |
 | --- | ----- |
-| **bunq.api.clientId** | The client ID of your bunq OAuth2 app |
-| **bunq.api.clientSecret**  | The client secret of your bunq OAuth2 app |
-| **bunq.api.key** | Your personal API key from bunq |
+| bunq.api.clientId | Required, the client ID of your bunq OAuth2 app |
+| bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app |
+| bunq.api.key | Required, your personal API key from bunq |
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) |
 | email.from | The "from" address of emails sent by the server |
 | email.to | The default destination address of emails sent, usually it is your own email |
