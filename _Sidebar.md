@@ -6,4 +6,4 @@
 #### Extending
 * [Creating email actions](https://github.com/igoramadas/bunq-assistant/wiki/Creating-email-actions)
 * [SMS and push notifications](https://github.com/igoramadas/bunq-assistant/wiki/SMS-and-push-notifications)
-* [Logging to external sources](https://github.com/igoramadas/bunq-assistant/wiki/Logging-to-external-sources)
+* [Logging to other sources](https://github.com/igoramadas/bunq-assistant/wiki/Logging-to-other-sources)
