@@ -3,6 +3,9 @@
 1. [Downloading the code](https://github.com/igoramadas/bunq-assistant/wiki/Downloading-the-code)
 2. [OAuth2 and API key](https://github.com/igoramadas/bunq-assistant/wiki/OAuth2-and-API-key)
 3. [Settings](https://github.com/igoramadas/bunq-assistant/wiki/Settings)
+4. [Amazon features](https://github.com/igoramadas/bunq-assistant/wiki/Amazon-features)
+5. [Strava features](https://github.com/igoramadas/bunq-assistant/wiki/Strava-features)
+6. [Running in production](https://github.com/igoramadas/bunq-assistant/wiki/Running-in-production)
 #### Extending
 * [Creating email actions](https://github.com/igoramadas/bunq-assistant/wiki/Creating-email-actions)
 * [SMS and push notifications](https://github.com/igoramadas/bunq-assistant/wiki/SMS-and-push-notifications)
