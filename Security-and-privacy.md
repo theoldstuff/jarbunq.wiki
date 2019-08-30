@@ -1,1 +1,3 @@
-The bunq Assitant deals with real money. Security and privacy comes first, everything else second.
+The bunq Assitant deals with real money. Security and privacy comes first, everything else second. Here you can find what the service does regarding security, and what **you** can do to guarantee that information and credentials won't leak elsewhere, specially if you're running it on the cloud.
+
+...
