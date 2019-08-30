@@ -13,3 +13,11 @@ By default your private settings are defined and stored as plain text. This is m
 This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. Please note that the machine ID can change if the hardware has changed (boards, RAM etc)!
 
 Whenever you need to add or change new settings, you can simply update the file and call `$ bacli.js encrypt` again. Whatever is already encrypted stays untouched, whatever is plain text will get encrypted.
+
+To decrypt the file you can use
+
+    $ bacli.js decrypt
+
+### Logging
+
+General information, warning and error messages are logged to the console by default.
