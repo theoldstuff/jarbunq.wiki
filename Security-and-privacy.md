@@ -1,0 +1,1 @@
+The bunq Assitant deals with real money. Security and privacy comes first, everything else second.
