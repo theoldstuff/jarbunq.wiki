@@ -1,5 +1,9 @@
 The bunq Assistant deals with real money. Security and privacy comes first, everything else second. Here you can find what the service does regarding security, and what **you** can do to guarantee that information and credentials won't leak elsewhere, specially if you're running it on the cloud.
 
+### Privacy
+
+The bunq Assistant keeps all its data to itself. It does not share any information with any 3rd party whatsoever, and never will. You can obviously check the source code to make sure - it's all open :-)
+
 ### The database.json file
 
 The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate with the bunq API stores some of its session data on the `database.json` file. Emails processed and payments made are also stored on the `database.json`, as plain text. None of the information stored on the database can be used elsewhere to log and act on your bunq accounts.
