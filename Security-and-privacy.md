@@ -10,9 +10,11 @@ The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate
 
 ### The settings.private.json file
 
-By default your private settings are defined and stored as plain text. This is mostly fine if you own the server and the service is running in a sandbox / protected environment. If you wish to have the settings encrypted, you can do it by using the bunq Assistant CLI:
+Treat this file carefully! By default your private settings are defined and stored as plain text. This is mostly fine if you own the server and the service is running in a sandbox / protected environment. Ideally only you and the OS user you're using to run the service should have read permissions.
 
-    $ bacli.js encrypt
+If you wish to have the settings encrypted, you can do it by using the bunq Assistant CLI:
+
+    $ ./bacli.js encrypt
 
 This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. Please note that the machine ID can change if the hardware has changed (boards, RAM etc)!
 
@@ -20,7 +22,9 @@ Whenever you need to add or change new settings, you can simply update the file 
 
 To decrypt the file you can use
 
-    $ bacli.js decrypt
+    $ ./bacli.js decrypt
+
+For more information about the settings encryption and decryption, please check the [SetMeUp docs](https://github.com/igoramadas/setmeup).
 
 ### Logging
 
