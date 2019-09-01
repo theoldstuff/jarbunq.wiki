@@ -9,43 +9,55 @@ Some of these fields are optional, depending on which features you want to enabl
 
 Below you'll find the relevant settings that you might want to change. You can also find detailed descriptions directly as comments on the settings files.
 
-| key | value |
-| --- | ----- |
-| bunq.api.clientId | Required, the client ID of your bunq OAuth2 app |
-| bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app |
-| bunq.api.key | Required, your personal API key from bunq |
-| bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) |
-| bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP |
-| bunq.accounts.main | Alias of your main account where funds are taken |
-| bunq.accounts.amazon | Alias of the Amazon credit card account |
-| bunq.accounts.strava | Alias of the account to where Strava savings payments should be made |
-| bunq.disablePayments | Set to true to disable payments altogether |
-| | |
-| email.from | The "from" address of emails sent by the server |
-| email.to | The default destination address of emails sent |
-| | |
-| email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com |
-| email.smtp.port | Hostname of the SMTP server, ie. 465 |
-| email.smtp.secure | Set true to use SSL, otherwise false, ie. true if using Gmail |
-| email.smtp.auth.user | Username for the SMTP server, ie. your Gmail address |
-| email.smtp.auth.password | Password for the SMTP server, ie. app password from Google |
-| | |
-| email.accounts | Objects representing IMAP email accounts, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings-email-accounts) |
-| email.accounts.$accountID | Replace $accountID with an ID for this IMAP account |
-| email.accounts..inboxName | Name of the inbox on the IMAP server, ie. Inbox |
-| email.accounts..host | Hostname of the IMAP server, ie. imap.gmail.com |
-| email.accounts..port | Port of the IMAP server, ie. 993 |
+| key | value | default |
+| --- | ----- | ------- |
+| app.url | Full base URL where the service can be reached | https://bunq.local:8833/ |
+| app.port | Port on which the web server will listen to | 8833 |
+| app.title | The title or name you want to give to the system | bunq Assistant |
+| | | |
+| amazon.paymentMultiplier | Multiply payment amounts by that value, to cover occasional fees | 1.002 |
+| | | |
+| bunq.api.clientId | Required, the client ID of your bunq OAuth2 app | |
+| bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app | |
+| bunq.api.key | Required, your personal API key from bunq | |
+| bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) | |
+| bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | PRODUCTION |
+| bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP | ["*"] |
+| | | |
+| bunq.accounts.main | Alias of your main account where funds are taken | |
+| bunq.accounts.amazon | Alias of the Amazon credit card account | |
+| bunq.accounts.strava | Alias of the account to where Strava savings should be made | |
+| | | |
+| bunq.disablePayments | Set to true to disable payments altogether | false |
+| bunq.maxPaymentAmount | Maximum allowed payment value for any payment made | 500 |
+| bunq.minBalance | Minimum allowed balance on a target account | 1 |
+| | | |
+| email.from | The "from" address of emails sent by the server | |
+| email.to | The default destination address of emails sent | |
+| email.fetchHours | When starting up, fetch emails received on the last X hours | 24 |
+| | | |
+| email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com | |
+| email.smtp.port | Hostname of the SMTP server, ie. 465 | |
+| email.smtp.secure | Set true to use SSL, otherwise false, ie. true if using Gmail | |
+| email.smtp.auth.user | Username for the SMTP server, ie. your Gmail address | |
+| email.smtp.auth.password | Password for the SMTP server, ie. app password from Google | |
+| | | |
+| email.accounts | Objects representing IMAP email accounts, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-accounts) | |
+| email.accounts.$accountID | Replace $accountID with an ID for this IMAP account | |
+| email.accounts..inboxName | Name of the inbox on the IMAP server, ie. Inbox | |
+| email.accounts..host | Hostname of the IMAP server, ie. imap.gmail.com | |
+| email.accounts..port | Port of the IMAP server, ie. 993 | |
 | email.accounts..user | Username for the IMAP server, ie. your Gmail address |
-| email.accounts..password | Password for the IMAP server, ie. app password from Google |
-| email.accounts..tls | Set true to use TLS, otherwise false, ie. true if using Gmail |
-| | |
-| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings-rules) |
-| email.rules[].action | Filename of an existing .ts action file under /src/email-actions |
-| email.rules[].from | The "from" address that should trigger the rule |
-| email.rules[].subject | Subject must contain this string to trigger the rule |
-| email.rules[].body | Email body must contain this string to trigger the rule |
-| | |
-| strava.accessToken | Your personal access token for the Strava API |
-| strava.payments.pricePerKm | How much you want to save for each kilometer |
-| strava.payments.interval | Default is "weekly" on Mondays, can also set do "daily" |
-| strava.payments.time | Time when the transfer should be made
+| email.accounts..password | Password for the IMAP server, ie. app password from Google | |
+| email.accounts..tls | Set true to use TLS, otherwise false, ie. true if using Gmail | |
+| | | |
+| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-rules) | |
+| email.rules[].action | Filename of an existing .ts action file under /src/email-actions | |
+| email.rules[].from | The "from" address that should trigger the rule | |
+| email.rules[].subject | Subject must contain this string to trigger the rule | |
+| email.rules[].body | Email body must contain this string to trigger the rule | |
+| | | |
+| strava.accessToken | Your personal access token for the Strava API | |
+| strava.payments.pricePerKm | How much you want to save for each kilometer | 0.02 |
+| strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
+| strava.payments.time | Time when the transfer should be made | 15:00 |
