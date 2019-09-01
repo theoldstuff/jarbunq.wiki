@@ -1,4 +1,4 @@
-The very first step is to download bunq Assistant to the environment where you plan to have it running. Easiest way to do so is by cloning the repository:
+First step is to download bunq Assistant to the environment where you plan to have it running. Easiest way to do so is by cloning the repository:
 
     $ git clone git@github.com:igoramadas/bunq-assistant.git
 
