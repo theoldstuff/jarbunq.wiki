@@ -63,3 +63,5 @@ Below you'll find the relevant settings that you might want to change. You can a
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.02 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 15:00 |
+
+Once you have updated the `settings.private.json` file according to your preferences, you can proceed and try [starting the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
