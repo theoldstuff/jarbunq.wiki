@@ -1,17 +1,21 @@
-Time to test it locally! Once you have defined all your settings, make sure you have the most up-to-date dependencies by running:
+Time to test it locally! Once you have defined all your settings, you can download the dependencies and run the service by executing:
 
-    $ make update
+    $ make update run
 
-This will install all the required Node.js modules. Then you can run the service:
+This will update the dependencies to their latest version, install them, compile the TypeScript code and finally start the service.
 
-    $ make run
+If you see an error on the console due to [ncu](https://www.npmjs.com/package/npm-check-updates) not installed, you can install it by doing:
 
-If you don't have `make` installed, you can also do:
+    $ npm install -g npm-check-updates
 
-    $ npm update
+This is a very handy module to auto update your dependencies to their latest version. If you don't want to install ncu, or don't have make installed, then you can do everything manually:
+
+    $ npm install
     $ tsc
     $ node index.js
 
-You should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the settings).
+### Startup and OAuth2 login
+
+Now you should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the settings).
 
 Open the login page and proceed with the authorisation. You will be redirected to bunq, where you can select the accounts which you want to give permissions to. Once the authorisation is confirmed, you should be redirected to the bunq Assistant home page.
