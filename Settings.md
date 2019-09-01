@@ -5,9 +5,9 @@ The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) lib
 - [settings.production.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.production.json) - Production settings only
 - **settings.private.json** - This is where you'll make your customisations
 
-Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava mileage savings, simply leave the `strava.accessToken` undefined. If you don't set the SMTP details, then no email notifications will be sent.
+Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava mileage savings then simply leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
 
-### Settings list
+### Full settings list
 
 Below you'll find the relevant settings that you might want to change. You can also find detailed descriptions directly as comments on the settings files.
 
