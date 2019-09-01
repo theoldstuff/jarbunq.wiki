@@ -2,7 +2,7 @@ The bunq Assistant deals with real money. Security and privacy comes first, ever
 
 ### Privacy
 
-The bunq Assistant keeps all its data to itself. It does not share any information with any 3rd party whatsoever, and never will. You can obviously check the source code to make sure - it's all open :-)
+The bunq Assistant keeps its data to itself. It does not share any information with any 3rd party whatsoever, and never will. The source code is fully open if you want to make sure :-)
 
 ### The database.json file
 
