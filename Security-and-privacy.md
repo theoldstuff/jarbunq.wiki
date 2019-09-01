@@ -16,7 +16,7 @@ If you wish to have the settings encrypted, you can do it by using the bunq Assi
 
     $ ./bacli.js encrypt
 
-This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. Please note that the machine ID can change if the hardware has changed (boards, RAM etc)!
+This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. *Please note that the machine ID will change if the hardware is upgraded!*
 
 Whenever you need to add or change new settings, you can simply update the file and call `$ bacli.js encrypt` again. Whatever is already encrypted stays untouched, whatever is plain text will get encrypted.
 
@@ -29,3 +29,11 @@ For more information about the settings encryption and decryption, please check 
 ### Logging
 
 General information, warning and error messages are logged to the console by default.
+
+### The importance of 2FA
+
+It's highly recommended that you use 2FA on your internet accounts. This is already enforced on bunq (via fingerprint + hand scanning or passphrase). But it's still possible to use your email (Gmail, Yahoo, Outlook etc) without 2FA enabled. Once you enable 2FA, you'll have to generate an `app password` that will be used by bunq Assistant to connect to your IMAP email accounts. For more info about app passwords:
+
+- [Gmail](https://support.google.com/accounts/answer/185833)
+- [Yahoo](https://help.yahoo.com/kb/SLN15241.html)
+- [Outlook](https://support.microsoft.com/en-gb/help/12409/microsoft-account-app-passwords-and-two-step-verification)
