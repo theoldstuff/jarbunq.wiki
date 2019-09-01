@@ -1,4 +1,4 @@
-Time to test it locally! Once you have defined all your settings, you can download the dependencies and run the service by executing:
+Time to test it locally! Once you have defined all your settings, you can download the dependencies and run the bunq Assistant server by executing:
 
     $ make update run
 
