@@ -1,0 +1,1 @@
+The bunq Assistant can connect to your [email accounts](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-accounts), process incoming messages and trigger actions based on your pre defined [rules](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-rules).
