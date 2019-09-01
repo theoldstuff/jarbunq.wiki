@@ -4,7 +4,7 @@ To activate the email processing features of the bunq Assistant, you'll need to 
 
 ```json
 {
-    "email: {
+    "email": {
         "rules": [
             {
                 "action": "amazon-de",
