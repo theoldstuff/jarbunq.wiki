@@ -8,4 +8,4 @@ Or if for some reason you can't use GIT, then simply download the [ZIP file](htt
 
 After you have the code cloned or unzipped, make a copy of the `settings.private.json.sample` and name it `settings.private.json`. This is the file where you'll [later](https://github.com/igoramadas/bunq-assistant/wiki/Settings) define all the settings to customise the service to your needs.
 
-Once you've done it you can proceed to the [OAuth2 and API key](https://github.com/igoramadas/bunq-assistant/wiki/OAuth2-and-API-key) instructions.
+Once you've done it you can proceed to the [OAuth2 and API key](https://github.com/igoramadas/bunq-assistant/wiki/OAuth2-and-API-key) instructions...
