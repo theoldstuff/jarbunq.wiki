@@ -6,7 +6,7 @@ The bunq Assistant keeps its data to itself. It does not share any information w
 
 ### The database.json file
 
-The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate with the bunq API stores some of its session data on the `database.json` file. Emails processed and payments made are also stored on the `database.json`, as plain text. None of the information stored on the database can be used elsewhere to log and act on your bunq accounts.
+The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate with the bunq API stores some of its session data on the `database.json` file. Emails processed and payments made are also stored as plain text. None of these data stored on the database file can be used elsewhere to log and act on your bunq accounts. They are purely to keep track of what has been done by the bunq Assistant.
 
 ### The settings.private.json file
 
