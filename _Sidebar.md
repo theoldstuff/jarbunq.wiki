@@ -3,6 +3,8 @@
 1. [Downloading the code](https://github.com/igoramadas/bunq-assistant/wiki/Downloading-the-code)
 2. [OAuth2 and API key](https://github.com/igoramadas/bunq-assistant/wiki/OAuth2-and-API-key)
 3. [Settings](https://github.com/igoramadas/bunq-assistant/wiki/Settings)
+    - [Email accounts](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-accounts)
+    - [Email rules](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-rules)
 4. [Email processing features](https://github.com/igoramadas/bunq-assistant/wiki/Email-processing-features)
 5. [Strava features](https://github.com/igoramadas/bunq-assistant/wiki/Strava-features)
 6. [Running the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)
