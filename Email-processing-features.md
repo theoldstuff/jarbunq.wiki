@@ -4,7 +4,17 @@ At the moment there are 3 available actions:
 
 ### generic
 
-The `generic` action can transfer a fixed amount from one account to the other, depending on your rules.
+The `generic` action can transfer a fixed amount from one account to the other, depending on the rule options.
+
+```json
+{
+    "action": "generic",
+    "from": "my-friend@gmail.com",
+    "subject": "Sharing the bunq pack",
+    "toAlias": "my-account-alias@gmail.com",
+    "amount": 15
+}
+```
 
 ### amazon-de
 
