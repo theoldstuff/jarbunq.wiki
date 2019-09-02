@@ -1,4 +1,4 @@
-The bunq Assistant comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions), or Javascript file at `/lib/email-actions`. The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`.
+The bunq Assistant comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/lib/email-actions). The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`.
 
 ### Specifications
 
