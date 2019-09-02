@@ -7,21 +7,25 @@ To activate the email processing features of the bunq Assistant, you'll need to 
     "email": {
         "rules": [
             {
-                "action": "amazon-de",
-                "from": "bestellbestaetigung@amazon.de",
-                "subject": "Amazon.de order"
+                "action": "amazon-de"
             },
             {
                 "action": "lbb",
-                "from": "noreply@lbb.de",
-                "subject": "Kreditkarten-Abrechnung online"
+                "from": "my-custom-email@lbb.de"
+            },
+            {
+                "action": "generic",
+                "from": "noreply@n26.com",
+                "subject": "Money out: successful",
+                "toAlias": "account-alias@gmail.com",
+                "amount": 12
             }
         ]
     }
 }
 ```
 
-The sample below has 2 rules: one for order confirmations from Amazon.de, and another for credit card bills from the LBB Amazon Credit Card.
+The sample below has 2 rules: one for order confirmations from Amazon.de, and another for credit card bills from the LBB Amazon Credit Card. Please note that actions can have their own default rules. On the sample above, `amazon-de` will use only its default rules (defined directly on the [amazon-de](https://github.com/igoramadas/bunq-assistant/blob/master/src/email-actions/amazon.ts) file), but `lbb` is overriding the "from" field.
 
 ## Rule options
 
