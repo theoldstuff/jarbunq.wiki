@@ -1,7 +1,10 @@
-The bunq Assistant comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/lib/email-actions). The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`.
+The bunq Assistant comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/lib/email-actions).
+
+The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`. It can also have a `defaultRule` property defining its default [rules](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-rules).
 
 ### Specifications
 
+- Optional `defaultRule` property defining the default rules for the action
 - Async function or a Promise
 - Parameters: (message, rule)
     - message: the email message object
@@ -17,7 +20,7 @@ import bunq = require("../bunq")
 import logger = require("anyhow")
 const settings = require("setmeup").settings
 
-export = async (message, rule) => {
+const EmailAction = async (message, rule) => {
     try {
         if (message.subject.indexOf("blablabla") > 0) {
             logger.warn("EmailAction.MyCustomAction", "Cancelled because subject has blablabla")
@@ -35,6 +38,14 @@ export = async (message, rule) => {
         throw ex
     }
 }
+
+// Default rule is optional.
+EmailAction.defaultRule = {
+    from: "my-custom-sender@outlook.com",
+    subject: "Hello there"
+}
+
+export = EmailAction
 ```
 
 For real world samples please check the [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions) folder.
