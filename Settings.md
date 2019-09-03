@@ -1,4 +1,4 @@
-The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration, splitting them into a couple of files:
+The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration, splitting them into 4 files:
 
 - [settings.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.json) - General settings shared accross all environments
 - [settings.development.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.development.json) - Development and test settings only
