@@ -6,7 +6,7 @@ The first step is to register an OAuth2 app on Strava, in case you haven't done 
 
 ### Your API credentials
 
-Once you have your Strava API app ready, go to https://www.strava.com/settings/api. Now copy the API credentials shown there to the `settings.private.json` file, as follows:
+Once you have your Strava API app ready, go to https://www.strava.com/settings/api. Now copy the API credentials shown there to the `settings.private.json` file, as follows [(screenshot)](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/docs/screenshots/strava-api.png):
 
 | Strava API field | Settings Key |
 | ---------------- | ------------ |
