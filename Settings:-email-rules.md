@@ -44,3 +44,7 @@ Trigger the rule if the subject contains this specified string.
 #### body (string)
 
 Trigger the rule if the message body contains this specified string.
+
+## Other settings
+
+For more settings, check [here](https://github.com/igoramadas/bunq-assistant/wiki/Settings)...
