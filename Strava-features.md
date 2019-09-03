@@ -8,4 +8,4 @@ The first step is to register an OAuth2 app on Strava, in case you haven't done 
 
 Once you have your Strava API app ready, go to https://www.strava.com/settings/api. Now copy the values from "Your Access Token" and "Your Refresh Token", and paste on your `settings.private.json` file on the key strava > "accessToken" and "refreshToken".
 
-Please note that you now have 3 hours to [start the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service). Also if you stop the bunq Assistant for longer than 3 hours after you have started it, you might need to get a new access token from the Strava API page.
+Please note that you now have 3 hours to [start the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service). Also if you stop the bunq Assistant for too long (hours or days) after you have started it, you might need to get a new access token and refresh token from the Strava API page.
