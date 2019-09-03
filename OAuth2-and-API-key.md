@@ -1,4 +1,4 @@
-Before you proceed with the actual setup of the bunq Assistant itself, you'll need to get your OAuth2 credentials and an API key from bunq.
+This is a step-by-step guide on how to get your bunq OAuth2 credentials and API key, using the Android app. If you're using iPhone, the screenshots and instructions might be slightly different.
 
 ### OAuth2 credentials
 
@@ -21,6 +21,6 @@ Before you proceed with the actual setup of the bunq Assistant itself, you'll ne
 4. Now tap the "Reveal API key" option, and copy it to the clipboard on your phone or share to yourself via a secure channel [(screenshot)](https://github.com/igoramadas/bunq-assistant/blob/master/docs/screenshots/apikey-details.png)
 5. Reopen the `settings.private.json` and edit the field bunq > api > "key", pasting the API key copied from the previous step
 
-Please note that after you have created the API key, you have only 3 hours to get the rest of the setup ready. So if you quit the process in the middle, you might have to return and do the API key step once again.
+Please note that after you have created the API key, you have only 3 hours to get the rest of the setup ready. So if you quit the process in the middle, you might have to do the API key step-by-step again.
 
-Now you can follow to the [Private settings](https://github.com/igoramadas/bunq-assistant/wiki/Private-settings)...
+Now you can follow to the [Settings](https://github.com/igoramadas/bunq-assistant/wiki/Settings)...
