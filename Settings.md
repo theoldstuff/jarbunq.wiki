@@ -60,6 +60,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | email.rules[].body | Email body must contain this string to trigger the rule | |
 | | | |
 | strava.accessToken | Your personal access token for the Strava API | |
+| strava.refreshToken | Your personal refresh token for the Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.02 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 15:00 |
