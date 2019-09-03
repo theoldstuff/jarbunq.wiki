@@ -5,7 +5,7 @@ The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) lib
 - [settings.production.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.production.json) - Production settings only
 - **settings.private.json** - This is where you'll make your customisations
 
-Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava mileage savings then simply leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
+Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava features then leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
 
 ### Full settings list
 
@@ -64,4 +64,4 @@ Below you'll find the relevant settings that you might want to change. You can a
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 15:00 |
 
-Once you have updated the `settings.private.json` file according to your preferences, you can proceed and try [starting the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
+Once you have updated the `settings.private.json` file according to your preferences, you can proceed and try [running the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
