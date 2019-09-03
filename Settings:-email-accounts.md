@@ -1,4 +1,4 @@
-If you want to use the automated transfers of funds from your main account to a dedicated Amazon Credit Card account, you'll need to add the email account(s) used on your Amazon purchases.
+If you want to use the email parsing features of bunq Assistant, you'll need to add the details of your IMAP email accounts on the settings. You can add as many accounts as you want.
 
 ### Sample account on settings.private.json
 
@@ -20,3 +20,5 @@ If you want to use the automated transfers of funds from your main account to a 
 ```
 
 On the sample above, `personal` is the ID of the email account, and it can be any value ASCII string. The host, port and general server settings are for Gmail. And you set your username (usually your email address) and password (or app password, if using 2FA).
+
+For more settings, check [here](https://github.com/igoramadas/bunq-assistant/wiki/Settings)...
