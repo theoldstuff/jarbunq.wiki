@@ -14,4 +14,4 @@ Once you have your Strava API app ready, go to https://www.strava.com/settings/a
 | Client Secret | strava.clientSecret |
 | Your Refresh Token | strava.refreshToken |
 
-Please note that you now have 3 hours to [start the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service). Also if you stop the bunq Assistant for too long (hours or days) after you have started it, you might need to get a new access token and refresh token from the Strava API page.
+Please note that you now have 3 hours to [start the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service). Also if you stop the bunq Assistant for too long (hours or days) after you have started it, you might need to get a new refresh token from the Strava API page.
