@@ -4,6 +4,10 @@ Jarbunq deals with real money. Security and privacy comes first, everything else
 
 Jarbunq keeps its data to itself. It does not share any information with any 3rd party whatsoever, and never will. The source code is fully open if you want to make sure :-)
 
+### Access control
+
+At the moment Jarbunq does not implement any kind of access control. This is planned for a future (soon-ish) release. Till then you should do your access control directly on your router or load balancer.
+
 ### The settings.private.json file
 
 Treat this file carefully! By default your private settings are defined and stored as plain text. This is mostly fine if you own the server and the service is running in a sandbox / protected environment. Ideally only you and the OS user you're using to run the service should have read permissions.
@@ -34,7 +38,9 @@ We highly recommend changing the default encryption key on your `settings.privat
 
 ### The importance of 2FA
 
-It's highly recommended that you use 2FA on your internet accounts. This is already enforced on bunq (via fingerprint + hand scanning or passphrase). But it's still possible to use your email (Gmail, Yahoo, Outlook etc) without 2FA enabled. Once you enable 2FA, you'll have to generate an `app password` that will be used by Jarbunq to connect to your IMAP email accounts. For more info about app passwords:
+It's highly recommended that you use 2FA on your internet accounts. This is already enforced on bunq (via fingerprint + hand scanning or passphrase). But it's still possible to use email accounts (Gmail, Yahoo, Outlook etc) without 2FA enabled, and this is bad.
+
+Once you enable 2FA, you'll have to generate an `app password` that will be used by Jarbunq to connect to your IMAP email accounts. For more info about app passwords:
 
 - [Gmail](https://support.google.com/accounts/answer/185833)
 - [Yahoo](https://help.yahoo.com/kb/SLN15241.html)
