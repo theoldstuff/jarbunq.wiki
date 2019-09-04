@@ -12,7 +12,7 @@ If you wish to have the settings encrypted, you can do it by using the Jarbunq C
 
     $ make encrypt
 
-Or directly `$ ./bacli.js encrypt`, if you don't have make. This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. *Please note that the machine ID will change if the hardware is upgraded!*
+Or directly `$ ./jarbuncli.js encrypt`, if you don't have make. This will encrypt the `settings.private.json` file. The encryption key can be set on the `$SETMEUP_CRYPTO_KEY` environment variable. If no key is set, it will generate one based on the machine ID. *Please note that the machine ID will change if the hardware is upgraded!*
 
 Whenever you need to add or change new settings, you can simply update the file and call `$ make encrypt` again. Whatever is already encrypted stays untouched, whatever is plain text will get encrypted.
 
@@ -20,7 +20,7 @@ To decrypt the file you can use:
 
     $ make decrypt
 
-Or simply `$ ./bacli.js decrypt`.
+Or simply `$ ./jarbuncli.js decrypt`.
 
 For more info about the settings (de)encryption please check the [SetMeUp docs](https://github.com/igoramadas/setmeup).
 
