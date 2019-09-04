@@ -14,6 +14,6 @@ This is a very handy module to auto update your dependencies to their latest ver
 
 ### Startup and OAuth2 login
 
-Now you should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the [settings](https://github.com/igoramadas/bunq-assistant/wiki/Settings)).
+Now you should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the [settings](https://github.com/igoramadas/jarbunq/wiki/Settings)).
 
-Open the login page and proceed with the authorisation. You will be redirected to bunq, where you can select the accounts which you want to give permissions to. Once the authorisation is confirmed, you should be redirected to the bunq Assistant home page (which shows nothing at the moment, just a static landing page).
+Open the login page and proceed with the authorisation. You will be redirected to bunq, where you can select the accounts which you want to give permissions to. Once the authorisation is confirmed, you should be redirected to the Jarbunq home page (which shows nothing at the moment, just a static landing page).

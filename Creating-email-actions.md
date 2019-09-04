@@ -1,6 +1,6 @@
-The bunq Assistant comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/lib/email-actions).
+Jarbunq comes with a few default email actions (Generic, Amazon.de and LBB). You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/jarbunq/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/jarbunq/tree/master/lib/email-actions).
 
-The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`. It can also have a `defaultRule` property defining its default [rules](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-rules).
+The module must export an async function (or a Promise) expecting two parameters: `message` and `rule`. It can also have a `defaultRule` property defining its default [rules](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-rules).
 
 ### Specifications
 
@@ -48,4 +48,4 @@ EmailAction.defaultRule = {
 export = EmailAction
 ```
 
-For real world samples please check the [/src/email-actions](https://github.com/igoramadas/bunq-assistant/tree/master/src/email-actions) folder.
+For real world samples please check the [/src/email-actions](https://github.com/igoramadas/jarbunq/tree/master/src/email-actions) folder.

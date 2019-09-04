@@ -1,8 +1,8 @@
-The bunq Assistant uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration from 4 files:
+Jarbunq uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration from 4 files:
 
-- [settings.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.json) - General settings shared accross all environments
-- [settings.development.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.development.json) - Development and test settings only
-- [settings.production.json](https://raw.githubusercontent.com/igoramadas/bunq-assistant/master/settings.production.json) - Production settings only
+- [settings.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.json) - General settings shared accross all environments
+- [settings.development.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.development.json) - Development and test settings only
+- [settings.production.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.production.json) - Production settings only
 - **settings.private.json** - This is where you'll make your customisations
 
 Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava features then leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
@@ -15,7 +15,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | --- | ----- | ------- |
 | app.url | Full base URL where the service can be reached | https://bunq.local:8833/ |
 | app.port | Port on which the web server will listen to | 8833 |
-| app.title | The title or name you want to give to the system | bunq Assistant |
+| app.title | The title or name you want to give to the system | Jarbunq |
 | | | |
 | amazon.paymentMultiplier | Multiply payment amounts by that value, to cover occasional fees | 1.002 |
 | | | |
@@ -44,7 +44,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | email.smtp.auth.user | Username for the SMTP server, ie. your Gmail address | |
 | email.smtp.auth.password | Password for the SMTP server, ie. app password from Google | |
 | | | |
-| email.accounts | Objects representing IMAP email accounts, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-accounts) | |
+| email.accounts | Objects representing IMAP email accounts, [more info...](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-accounts) | |
 | email.accounts.$accountID | Replace $accountID with an ID for this IMAP account | |
 | email.accounts..inboxName | Name of the inbox on the IMAP server, ie. Inbox | |
 | email.accounts..host | Hostname of the IMAP server, ie. imap.gmail.com | |
@@ -53,7 +53,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | email.accounts..password | Password for the IMAP server, ie. app password from Google | |
 | email.accounts..tls | Set true to use TLS, otherwise false, ie. true if using Gmail | |
 | | | |
-| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-rules) | |
+| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/jarbunq/wiki/Settings:-rules) | |
 | email.rules[].action | Filename of an existing .ts action file under /src/email-actions | |
 | email.rules[].from | The "from" address that should trigger the rule | |
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
@@ -77,4 +77,4 @@ On a very basic example, if you want to start the service on a different port, i
 
 For more info you can always check the [SetMeUp](https://github.com/igoramadas/setmeup) docs.
 
-Once you have set your desired private settings, you can proceed and try [running the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
+Once you have set your desired private settings, you can proceed and try [running the service](https://github.com/igoramadas/jarbunq/wiki/Running-the-service)...

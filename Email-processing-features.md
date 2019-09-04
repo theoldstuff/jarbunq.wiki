@@ -1,4 +1,4 @@
-The bunq Assistant can connect to your [email accounts](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-accounts), process incoming messages and trigger actions based on your pre defined [rules](https://github.com/igoramadas/bunq-assistant/wiki/Settings:-email-rules).
+Jarbunq can connect to your [email accounts](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-accounts), process incoming messages and trigger actions based on your pre defined [rules](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-rules).
 
 At the moment there are 3 available actions:
 

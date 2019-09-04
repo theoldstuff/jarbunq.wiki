@@ -1,4 +1,4 @@
-If you want to use the email parsing features of bunq Assistant, you'll need to add the details of your IMAP email accounts on the settings. You can add as many accounts as you want.
+If you want to use the email parsing features of Jarbunq, you'll need to add the details of your IMAP email accounts on the settings. You can add as many accounts as you want.
 
 ### Sample account on settings.private.json
 
@@ -23,4 +23,4 @@ On the sample above, `personal` is the ID of the email account, and it can be an
 
 ## Other settings
 
-For more settings, check [here](https://github.com/igoramadas/bunq-assistant/wiki/Settings)...
+For more settings, check [here](https://github.com/igoramadas/jarbunq/wiki/Settings)...
