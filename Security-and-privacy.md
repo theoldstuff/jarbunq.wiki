@@ -32,10 +32,6 @@ The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate
 
 We highly recommend changing the default encryption key on your `settings.private.json` file. You can also pass it via the `$SMU_CRYPTO_KEY`. The default cipher `aes-256-ctr` should be pretty safe.
 
-### Logging
-
-General information, warning and error messages are logged to the console by default. If you wish to log elsewhere, please check the [Anyhow docs](https://github.com/igoramadas/anyhow).
-
 ### The importance of 2FA
 
 It's highly recommended that you use 2FA on your internet accounts. This is already enforced on bunq (via fingerprint + hand scanning or passphrase). But it's still possible to use your email (Gmail, Yahoo, Outlook etc) without 2FA enabled. Once you enable 2FA, you'll have to generate an `app password` that will be used by bunq Assistant to connect to your IMAP email accounts. For more info about app passwords:
