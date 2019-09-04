@@ -59,10 +59,22 @@ Below you'll find the relevant settings that you might want to change. You can a
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
 | email.rules[].body | Email body must contain this string to trigger the rule | |
 | | | |
-| strava.accessToken | Your personal access token for the Strava API | |
 | strava.refreshToken | Your personal refresh token for the Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.02 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 15:00 |
 
-Once you have updated the `settings.private.json` file according to your preferences, you can proceed and try [running the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
+### Settings from environment variables
+
+It is also possible to set settings via environment variables. The variable names are the settings name prefixed with "SMU_" and having dots . replaced with underscore _. For instance:
+
+- bunq.api.clientSecret = $SMU_bunq_api_clientSecret
+- strava.api.refreshToken = $SMU_strava_api_refreshToken
+
+On a very basic example, if you want to start the service on a different port, instead of changing the `settings.app.port` on the private settings file you could run:
+
+    $ SMU_app_port=1234 node index.js
+
+For more info you can always check the [SetMeUp](https://github.com/igoramadas/setmeup) docs.
+
+Once you have set your desired private settings, you can proceed and try [running the service](https://github.com/igoramadas/bunq-assistant/wiki/Running-the-service)...
