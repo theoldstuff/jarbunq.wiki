@@ -22,11 +22,11 @@ To decrypt the file you can use:
 
 Or simply `$ ./bacli.js decrypt`.
 
-For more information about the settings encryption and decryption, please check the [SetMeUp docs](https://github.com/igoramadas/setmeup).
+For more info about the settings (de)encryption please check the [SetMeUp docs](https://github.com/igoramadas/setmeup).
 
 ### Database encryption
 
-The bunq Assistant stores its data on the `database.json.enc` or `database.json` file, depending if you have enabled encryption (by default, yes).
+The bunq Assistant stores all its data on the `bunq-assistant.db` file.
 
 The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate with the bunq API stores some of its session data on the database file. Emails processed and payments made are also stored there. None of these data can be used elsewhere to log and act on your bunq accounts. They are purely to keep track of what has been done by the bunq Assistant. Strava tokens are also stored, and this is the main reason why the database encryption is enabled by default.
 
@@ -34,7 +34,7 @@ We highly recommend changing the default encryption key on your `settings.privat
 
 ### Logging
 
-General information, warning and error messages are logged to the console by default.
+General information, warning and error messages are logged to the console by default. If you wish to log elsewhere, please check the [Anyhow docs](https://github.com/igoramadas/anyhow).
 
 ### The importance of 2FA
 
