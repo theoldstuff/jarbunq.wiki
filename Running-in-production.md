@@ -8,7 +8,13 @@ If you're running the Jarbunq on your own server, chances are that you already h
 
 ### Using a process manager
 
-You'll want the Jarbunq to run 24x7, so simply calling `$ make run` or `$ node start` might not be a good idea. It's recommended that you use a Node.js process manager, such as [pm2](http://pm2.keymetrics.io/).
+You'll want the Jarbunq to run 24x7, so simply calling `$ make run` or `$ node start` might not be a good idea. It's recommended that you use a Node.js process manager, such as [pm2](http://pm2.keymetrics.io/), which is not only very robust but also supports a bunch of extra features.
+
+### Logging
+
+By default Jarbunq will output its logs to the console. You should stream these logs elsewhere - be it a file on the same server, or a cloud based aggregator like [Papertrail](https://papertrailapp.com/) or [Loggly](https://www.loggly.com/).
+
+For instance if you're using pm2 and want to stream the logs to a syslog server, you can use the [syslog-logger plugin](https://www.npmjs.com/package/pm2-syslog-logger).
 
 ### Want to use Docker?
 
