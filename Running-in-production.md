@@ -19,3 +19,24 @@ For instance if you're using pm2 and want to stream the logs to a syslog server,
 ### Want to use Docker?
 
 At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions might be provided in the future.
+
+## My production setup
+
+Here goes some details of my production setup, which some might find helpful:
+
+#### The server
+
+- Hosted on my home server running Ubuntu
+- Running on Node 10.16
+- Managed with pm2, running as a service
+- Dispatching logs to local syslog using the syslog-logger pm2 plugin
+- Syslog dispatched to Papertrail - running on the free tier there
+
+#### Deployment
+
+- Custom script on the server that fetches lates from GIT, builds from TS to JS and notify via email
+
+#### The network
+
+- No external access, connection allowed only locally or via home VPN
+- My router: Synology RT2600AC (I love it!)
