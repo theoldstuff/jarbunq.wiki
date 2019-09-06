@@ -18,4 +18,4 @@ For instance if you're using pm2 and want to stream the logs to a syslog server,
 
 ### Want to use Docker?
 
-At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions will be provided in the future.
+At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions might be provided in the future.
