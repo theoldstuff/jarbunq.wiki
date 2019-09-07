@@ -6,7 +6,17 @@ Jarbunq keeps its data to itself. It does not share any information with any 3rd
 
 ### Access control
 
-At the moment Jarbunq does not implement any kind of access control. This is planned for a future (soon-ish) release. Till then you should do your access control directly on your router or load balancer.
+At the moment Jarbunq has a very basic access control mechanism based on the client IP address. By default any IP is allowed to connect to the web interface. If you wish to restrict to certain IP addresses, you can do it so by changing the `settings.app.allowedIP`. For example to allow connections only from some local clients:
+
+```json
+{
+    "app": {
+        "allowedIP": ["192.168.0.3", "192.168.0.7"]
+    }
+}
+```
+
+Ideally you should run Jarbunq behind a firewall or reverse proxy, and do the access control there.
 
 ### The settings.private.json file
 

@@ -28,9 +28,9 @@ Here goes some details of my production setup, which some might find helpful:
 
 - Hosted on my home server running Ubuntu
 - Running on Node 10.16
-- Managed with pm2, running as a service
-- Dispatching logs to local syslog using the syslog-logger pm2 plugin
-- Syslog dispatched to Papertrail - running on the free tier there
+- Managed with [pm2](http://pm2.keymetrics.io/), running as a service
+- Dispatching logs to local syslog using the [syslog-logger plugin](https://www.npmjs.com/package/pm2-syslog-logger) pm2 plugin
+- Syslog dispatched to [Papertrail](https://papertrailapp.com/) - running on the free tier there
 
 #### Deployment
 
@@ -38,5 +38,6 @@ Here goes some details of my production setup, which some might find helpful:
 
 #### The network
 
+- Using [caddy](https://caddyserver.com/) as a reverse proxy and basic firewall
 - No external access, connection allowed only locally or via home VPN
 - My router: Synology RT2600AC (I love it!)
