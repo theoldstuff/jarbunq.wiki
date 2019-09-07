@@ -11,6 +11,7 @@
 7. [Running in production](https://github.com/igoramadas/jarbunq/wiki/Running-in-production)
 8. [Security and privacy](https://github.com/igoramadas/jarbunq/wiki/Security-and-privacy)
 #### Extending
+* [Webhooks](https://github.com/igoramadas/jarbunq/wiki/Webhooks)
 * [Creating email actions](https://github.com/igoramadas/jarbunq/wiki/Creating-email-actions)
 * [SMS and push notifications](https://github.com/igoramadas/jarbunq/wiki/SMS-and-push-notifications)
 * [Logging to other sources](https://github.com/igoramadas/jarbunq/wiki/Logging-to-other-sources)
