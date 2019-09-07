@@ -26,8 +26,8 @@ Here goes some details of my production setup, which some might find helpful:
 
 #### The server
 
-- Hosted on my home server running Ubuntu
-- Running on Node 10.16
+- Hosted on my Intel NUC home server
+- Running on Node 10.16 / Ubuntu
 - Managed with [pm2](http://pm2.keymetrics.io/), running as a service
 - Dispatching logs to local syslog using the [syslog-logger plugin](https://www.npmjs.com/package/pm2-syslog-logger) pm2 plugin
 - Syslog dispatched to [Papertrail](https://papertrailapp.com/) - running on the free tier there
@@ -40,4 +40,4 @@ Here goes some details of my production setup, which some might find helpful:
 
 - Using [caddy](https://caddyserver.com/) as a reverse proxy and basic firewall
 - No external access, connection allowed only locally or via home VPN
-- My router: Synology RT2600AC (I love it!)
+- My router: Synology RT2600AC (love it!)
