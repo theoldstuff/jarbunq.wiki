@@ -9,8 +9,7 @@ The module must export an async function (or a Promise) expecting two parameters
 - Parameters: (message, rule)
     - message: the email message object
     - rule: the rule that triggered the action
-- Returns true or false
-- If returning false, should log the reason why it was skipped / cancelled
+- Returns null if successful, or an error string if skipped / failed
 - No need to log exception if rejected, this is done already on the EmailAccount
 
 ### Sample my-custom-action.js
@@ -23,15 +22,14 @@ const settings = require("setmeup").settings
 const EmailAction = async (message, rule) => {
     try {
         if (message.subject.indexOf("blablabla") > 0) {
-            logger.warn("EmailAction.MyCustomAction", "Cancelled because subject has blablabla")
-            return false
+            return "Cancelled because subject has blablabla"
         }
         // do more things here...
         // create a payment...
         await bunq.makePayment(myPaymentOptions)
 
-        // All good!
-        return true
+        // All good, so return no error string.
+        return null
     } catch (ex) {
         // No need to log the error, as it will be logged
         // automatically by the EmailAccount class.
