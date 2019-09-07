@@ -30,6 +30,6 @@ You can easily integrate Jarbunq with other systems by using webhooks. The conce
 
 On the sample above we have a total of 3 webhooks defined:
 
-- When `bunq.makePayment`, post the payment summary to https://<span></span>my-other-server/payment/incoming
+- When `bunq.makePayment`, post the payment summary to https://<span></span>my-server/incoming
 - When `bunq.makePayment`, make a GET request to blink lights at home
 - When `strava.refreshTokens`, make a GET request to do something (blablabla)
