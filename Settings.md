@@ -17,7 +17,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | app.port | Port on which the web server will listen to | 8833 |
 | app.title | The title or name you want to give to the system | Jarbunq |
 | | | |
-| amazon.paymentMultiplier | Multiply payment amounts by that value, to cover occasional fees | 1.002 |
+| amazon.paymentMultiplier | Multiply Amazon payment amount by that value | 1.005 |
 | | | |
 | bunq.api.clientId | Required, the client ID of your bunq OAuth2 app | |
 | bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app | |
@@ -63,7 +63,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | notifications.events.paymentError | Send notifications of failed payments | true |
 | | | |
 | strava.refreshToken | Your personal refresh token for the Strava API | |
-| strava.payments.pricePerKm | How much you want to save for each kilometer | 0.02 |
+| strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 15:00 |
 
