@@ -8,8 +8,6 @@ Or if for some reason you can't use GIT, then simply download the [ZIP file](htt
 
 After you have the code cloned or unzipped, create a file `settings.private.json`. This is where you'll [later](https://github.com/igoramadas/jarbunq/wiki/Settings) define all the settings to customise the service to your needs. There's a `settings.private.json.sample` file included that you can use as a template.
 
-
-
 ### Installing the dependencies
 
 The dependencies (/node_modules) are not included with the repository, so you have to install them:

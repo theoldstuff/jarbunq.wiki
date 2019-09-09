@@ -12,6 +12,8 @@ This is a very handy module to auto update your dependencies to their latest ver
     $ tsc
     $ node index.js
 
+Please note that the `$ tsc` step (TypeScript compilation) is only necessary if you cloned the Jarbunq repo, or if you have custom plugins and code under the /src folder.
+
 ### Startup and OAuth2 login
 
 Now you should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the [settings](https://github.com/igoramadas/jarbunq/wiki/Settings)).
