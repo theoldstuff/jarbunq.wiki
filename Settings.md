@@ -65,7 +65,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | strava.refreshToken | Your personal refresh token for the Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
-| strava.payments.time | Time when the transfer should be made | 15:00 |
+| strava.payments.time | Time when the transfer should be made | 16:00 |
 
 ### Settings from environment variables
 
