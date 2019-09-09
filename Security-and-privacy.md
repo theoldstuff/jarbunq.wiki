@@ -40,7 +40,7 @@ For more info about the settings (de)encryption please check the [SetMeUp docs](
 
 ### The jarbunq.db database
 
-Jarbunq stores all its data on the `jarbunq.db` file.
+Jarbunq stores all its data on the `jarbunq.db` file. It's encrypted by default.
 
 The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate with the bunq API stores some of its session data on the database file. Emails processed and payments made are also stored there. None of these data can be used elsewhere to log and act on your bunq accounts. They are purely to keep track of what has been done by the Jarbunq. Strava tokens are also stored, and this is the main reason why the database encryption is enabled by default.
 
