@@ -1,8 +1,22 @@
 Jarbunq can auto save some money from your main account to your desired savings account automatically, based on your daily or weekly mileage on Strava.
 
+### Your Strava bunq account
+
+Make sure you have defined the alias of the account where you want to receive the savings. For example you could create a "Bike" account, give it the alias "my-name-bike@email.com", and then you add it to the `bunq.accounts.strava` key on your private settings, like:
+
+```json
+{
+    "bunq": {
+        "accounts": {
+            "strava": "my-name-bike@email.com"
+        }
+    }
+}
+```
+
 ### Strava API registration
 
-The first step is to register an OAuth2 app on Strava, in case you haven't done it yet. Please follow [these instructions](https://developers.strava.com/docs/getting-started/).
+Now proceed to Strava to register an OAuth2 app, in case you haven't done it yet. Please follow [these instructions](https://developers.strava.com/docs/getting-started/).
 
 ### Your API credentials
 
