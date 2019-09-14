@@ -36,6 +36,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | | | |
 | email.from | The "from" address of emails sent by the server | |
 | email.to | The default destination address of emails sent | |
+| email.markAsRead | Mark processed messages as read | true |
 | email.fetchHours | When starting up, fetch emails received on the last X hours | 24 |
 | | | |
 | email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com | |
