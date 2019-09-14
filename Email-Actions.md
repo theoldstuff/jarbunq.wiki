@@ -56,6 +56,10 @@ The `lbb` action will parse incoming emails from the Amazon Credit Card issued b
 
 It also needs the `bunq.accounts.amazon` setting, just like the "amazon-de" action above.
 
+## Marking email as read
+
+By default Jarbunq will mark processed emails as read. If you with to keep processed emails as unread / unseen, please update the `settings.email.markAsRead` to false.
+
 ## Creating custom email actions
 
 You can write your own custom email actions as well, by creating a module as a TypeScript file on [/src/email-actions](https://github.com/igoramadas/jarbunq/tree/master/src/email-actions), or Javascript file at [/lib/email-actions](https://github.com/igoramadas/jarbunq/tree/master/lib/email-actions).
