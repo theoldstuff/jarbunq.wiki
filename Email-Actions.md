@@ -58,7 +58,15 @@ It also needs the `bunq.accounts.amazon` setting, just like the "amazon-de" acti
 
 ## Marking email as read
 
-By default Jarbunq will mark processed emails as read. If you with to keep processed emails as unread / unseen, please update the `settings.email.markAsRead` to false.
+By default Jarbunq will mark processed emails as read on your inbox. If you with to keep processed emails as unread / unseen, please set `settings.email.markAsRead` to false on your settings.private.json file:
+
+```json
+{
+    "email": {
+        "markAsRead": false
+    }
+}
+```
 
 ## Creating custom email actions
 

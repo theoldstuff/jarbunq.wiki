@@ -16,6 +16,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | app.url | Full base URL where the service can be reached | https://bunq.local:8833/ |
 | app.port | Port on which the web server will listen to | 8833 |
 | app.title | The title or name you want to give to the system | Jarbunq |
+| app.allowedIP | List of IPs allowed to access the Jarbunq pages and resources | [] |
 | | | |
 | amazon.paymentMultiplier | Multiply Amazon payment amount by that value | 1.005 |
 | | | |
@@ -25,15 +26,20 @@ Below you'll find the relevant settings that you might want to change. You can a
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) | |
 | bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | PRODUCTION |
 | bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP | ["*"] |
+| bunq.api.allowedCallbackIP | Array or string, allowed originating APIs to dispatch notifications to Jarbunq | 185.40.108.0/22 |
 | | | |
 | bunq.accounts.main | Alias of your main account where funds are taken | |
 | bunq.accounts.amazon | Alias of the Amazon credit card account | |
 | bunq.accounts.strava | Alias of the account to where Strava savings should be made | |
 | | | |
+| bunq.addPaymentNotes | Add notes to payments made by Jarbunq | true |
 | bunq.disablePayments | Set to true to disable payments altogether | false |
-| bunq.maxPaymentAmount | Maximum allowed payment value for any payment made | 500 |
+| bunq.draftPayment | Use draft payments by default (needs user confirmation on the app) | false |
+| bunq.maxPaymentAmount | Maximum allowed payment value for any payment made | 800 |
 | bunq.minBalance | Minimum allowed balance on a target account | 1 |
+| bunq.notificationFilters | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | | | |
+| email.checkSecurity | Check email headers for SPF / DKIM before processing | true |
 | email.from | The "from" address of emails sent by the server | |
 | email.to | The default destination address of emails sent | |
 | email.markAsRead | Mark processed messages as read | true |
@@ -60,10 +66,12 @@ Below you'll find the relevant settings that you might want to change. You can a
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
 | email.rules[].body | Email body must contain this string to trigger the rule | |
 | | | |
-| notifications.events.paymentOk | Send notifications of successful payments | false |
-| notifications.events.paymentError | Send notifications of failed payments | true |
+| notifications.events.paymentOk | Send notifications of successful payments to user | false |
+| notifications.events.paymentError | Send notifications of failed payments to user | true |
 | | | |
-| strava.refreshToken | Your personal refresh token for the Strava API | |
+| strava.clientId | Your OAuth2 client ID on Strava API | |
+| strava.clientSecret | Your OAuth2 client secret on Strava API | |
+| strava.refreshToken | Your initial OAuth2 refresh token from Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 16:00 |
