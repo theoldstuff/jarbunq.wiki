@@ -7,9 +7,9 @@ Jarbunq uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to han
 
 Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava features then leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
 
-### Full settings list
+### Main settings list
 
-Below you'll find the relevant settings that you might want to change. You can also find detailed descriptions directly as comments on the settings files.
+Below you'll find the relevant settings that you might want to change. Settings styled in italic are considered advanced and should not be changed in most cases, unless you have specific needs. You can also find some detailed descriptions directly as comments on the settings files.
 
 | key | value | default |
 | --- | ----- | ------- |
@@ -26,7 +26,7 @@ Below you'll find the relevant settings that you might want to change. You can a
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) | |
 | bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | PRODUCTION |
 | bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP | ["*"] |
-| bunq.api.allowedCallbackIP | Array or string, allowed originating APIs to dispatch notifications to Jarbunq | 185.40.108.0/22 |
+| *bunq.api.allowedCallbackIP* | *Array or string, allowed originating APIs to dispatch notifications to Jarbunq* | *185.40.108.0/22* |
 | | | |
 | bunq.accounts.main | Alias of your main account where funds are taken | |
 | bunq.accounts.amazon | Alias of the Amazon credit card account | |
@@ -39,11 +39,14 @@ Below you'll find the relevant settings that you might want to change. You can a
 | bunq.minBalance | Minimum allowed balance on a target account | 1 |
 | bunq.notificationFilters | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | | | |
-| email.checkSecurity | Check email headers for SPF / DKIM before processing | true |
+
 | email.from | The "from" address of emails sent by the server | |
 | email.to | The default destination address of emails sent | |
 | email.markAsRead | Mark processed messages as read | true |
-| email.fetchHours | When starting up, fetch emails received on the last X hours | 24 |
+| email.weeklyReports | Send weekly payment reports to account owner | true |
+| *email.checkSecurity* | *Check email headers for SPF / DKIM before processing* | *true* |
+| *email.fetchHours* | *Fetch emails from the last X hours when starting the app* | *24* |
+| *email.retryInterval* | *Retry after X milliseconds when fetching emails fails* | *30000* |
 | | | |
 | email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com | |
 | email.smtp.port | Hostname of the SMTP server, ie. 465 | |
