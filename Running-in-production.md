@@ -34,10 +34,14 @@ Here goes some details of my production setup, which some might find helpful:
 
 #### Deployment
 
-- Custom script on the server that fetches lates from GIT, builds from TS to JS and notify via email
+- Custom script on the server that fetches latest from GIT, builds from TS to JS and notifies via email
 
 #### The network
 
 - Using [caddy](https://caddyserver.com/) as a reverse proxy and basic firewall
 - No external access, connection allowed only locally or via home VPN
 - My router: Synology RT2600AC (love it!)
+
+#### Extras
+
+- Daily backup of the jarbunq.db file using [backupninja](https://0xacab.org/riseuplabs/backupninja)
