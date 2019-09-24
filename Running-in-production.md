@@ -18,7 +18,7 @@ For instance if you're using pm2 and want to stream the logs to a syslog server,
 
 ### Want to use Docker?
 
-At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions might be provided in the future.
+At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions *might* be provided in the future.
 
 ## My production setup
 
@@ -34,7 +34,7 @@ Here goes some details of my production setup, which some might find helpful:
 
 #### Deployment
 
-- Custom script on the server that fetches latest from GIT, builds from TS to JS and notifies via email
+- Custom script on the server that fetches latest from GIT and builds from TS to JS
 
 #### The network
 
