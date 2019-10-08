@@ -44,7 +44,7 @@ To use this feature, you'll need to define the target account for the Amazon tra
 
 ### amazon-de-refund
 
-The `amazon-de-refund` action will parse incoming order refunds from Amazon.de (in English), and transfer the refund amount from the amazon card account to your main account.
+The `amazon-de-refund` action will parse incoming order refunds from Amazon.de (in English), and ask to transfer the refund amount from the amazon card account to your main account, as a draft payment.
 
 ```json
 {
