@@ -47,9 +47,15 @@ The [library](https://github.com/bunqCommunity/bunqJSClient) used to communicate
 
 We highly recommend changing the default encryption key on your `settings.private.json` file. You can also pass it via the `$SMU_CRYPTO_KEY`. The default cipher `aes-256-ctr` should be pretty safe.
 
-### Included certificates for bunq.local
+### Certificates for bunq.local
 
-There's a self-signed certificate included in the repo for the default domain "bunq.local". This certificate is supposed to be used only during development and testing. For production, it's recommended that you issue your own certificates, or even better - use a reverse proxy or load balancer integrated with Let's Encrypt.
+You can easily generate the certificates needed to access the default `bunq.local` endpoint:
+
+    $ make certificate
+
+The command above will create the "bunq.local.key" and "bunq.local.crt" files.
+
+On production it's recommended that you issue your own certificates, or even better - use a reverse proxy or load balancer integrated with Let's Encrypt.
 
 ### The importance of 2FA
 
