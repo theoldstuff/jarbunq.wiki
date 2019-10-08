@@ -30,7 +30,7 @@ The `amazon-de` action will parse incoming order confirmations from Amazon.de (i
 }
 ```
 
-To use this feature, you'll need to define the target account for the Amazon transfers on the `bunq.accounts.amazon` setting. For example if you create a bune account "Amazon Card" and give it the alias "my-amazon-account@myemail.com", then it would look like this:
+To use this feature, you'll need to define the target account for the Amazon transfers on the `bunq.accounts.amazon` setting. For example if you create a bunq account "Amazon Card" and give it the alias "my-amazon-account@myemail.com", then it would look like this:
 
 ```json
 {
@@ -41,6 +41,21 @@ To use this feature, you'll need to define the target account for the Amazon tra
     }
 }
 ```
+
+### amazon-de-refund
+
+The `amazon-de-refund` action will parse incoming order refunds from Amazon.de (in English), and transfer the refund amount from the amazon card account to your main account.
+
+```json
+{
+    "action": "amazon-de-refund"
+    // default from: "rueckgabe@amazon.de"
+    // default subject: "Your refund"
+    // default body: "complete"
+}
+```
+
+Just like the `amazon-de` action, this also needs you to define the `bunq.accounts.amazon` setting.
 
 ### lbb
 
@@ -54,7 +69,7 @@ The `lbb` action will parse incoming emails from the Amazon Credit Card issued b
 }
 ```
 
-It also needs the `bunq.accounts.amazon` setting, just like the "amazon-de" action above.
+It also needs the `bunq.accounts.amazon` setting, just like the "amazon-de" and "amazon-de-refund" actions above.
 
 ## Marking email as read
 
