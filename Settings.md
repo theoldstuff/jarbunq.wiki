@@ -36,7 +36,7 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | bunq.addPaymentNotes | Add notes to payments made by Jarbunq | true |
 | bunq.disablePayments | Set to true to disable payments altogether | false |
 | bunq.draftPayment | Use draft payments by default (needs user confirmation on the app) | false |
-| bunq.maxPaymentAmount | Maximum allowed payment value for any payment made | 800 |
+| bunq.maxPaymentAmount | Maximum allowed value for any payment made | 800 |
 | bunq.minBalance | Minimum allowed balance on a target account | 1 |
 | bunq.notificationFilters | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | | | |
