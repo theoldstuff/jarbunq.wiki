@@ -42,6 +42,8 @@ To use this feature, you'll need to define the target account for the Amazon tra
 }
 ```
 
+You can also set a payment multiplier to transfer more than the actual order amount, by setting the `settings.amazon.paymentMultiplier` value. For example, to add 0.5% on top of order amounts, set it to 1.001.
+
 ### amazon-de-refund
 
 The `amazon-de-refund` action will parse incoming order refunds from Amazon.de (in English), and ask to transfer the refund amount from the amazon card account to your main account, as a draft payment.

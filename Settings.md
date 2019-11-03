@@ -19,7 +19,7 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | app.adminPassword | Password used to access the web admin frontend | |
 | app.allowedIP | List of IPs allowed to access the Jarbunq pages and resources | [] |
 | | | |
-| amazon.paymentMultiplier | Multiply Amazon payment amount by that value | 1.001 |
+| amazon.paymentMultiplier | Multiply Amazon payment amounts by that value | 1 |
 | | | |
 | bunq.api.clientId | Required, the client ID of your bunq OAuth2 app | |
 | bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app | |
