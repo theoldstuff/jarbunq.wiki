@@ -14,6 +14,7 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | key | value | default |
 | --- | ----- | ------- |
 | app.url | Full base URL where the service can be reached | https://bunq.local:8833/ |
+| app.webhookUrl | Optional URL used on webhooks / notification filters | |
 | app.port | Port on which the web server will listen to | 8833 |
 | app.title | The title or name you want to give to the system | Jarbunq |
 | app.adminPassword | Password used to access the web admin frontend | |
