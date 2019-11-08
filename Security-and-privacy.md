@@ -6,15 +6,25 @@ Jarbunq keeps its data to itself. It does not share any information with any 3rd
 
 ### Access control
 
-At the moment Jarbunq has a very basic access control mechanism based on the client IP address and a single admin password. By default any IP is allowed to connect to the web interface. If you wish to restrict to certain IP addresses, you can do it so by changing the `settings.app.allowedIP`. You can also (and should!) protect access with an admin password, set on `settings.app.adminPassword`.
+At the moment Jarbunq has a very basic access control mechanism based on the client IP address and a single admin password. It's highly recommended that you do the access control on a layer before hitting Jarbunq, for example on your home router firewall or your load balancer IP filter on the cloud.
+
+By default any IP is allowed to connect to the web interface. If you wish to restrict to certain IP addresses, you can do it so by changing the `settings.routes.ipWhitelist.global`. You can also (and should!) protect access with an admin password, set on `settings.app.auth.password`.
 
 For example to allow connections only from some local clients and with a password:
 
 ```json
 {
     "app": {
-        "allowedIP": ["192.168.0.3", "192.168.0.7"],
-        "adminPassword": "my-secure-password"
+
+        "auth": {
+            "user": "myuser",
+            "password" : "my-secure-password"
+        }
+    },
+    "routes":{
+        "ipWhitelist": {
+            "global": ["192.168.0.3", "192.168.0.7"]
+        }
     }
 }
 ```

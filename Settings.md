@@ -17,8 +17,9 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | app.webhookUrl | Optional URL used on webhooks / notification filters | |
 | app.port | Port on which the web server will listen to | 8833 |
 | app.title | The title or name you want to give to the system | Jarbunq |
-| app.adminPassword | Password used to access the web admin frontend | |
-| app.allowedIP | List of IPs allowed to access the Jarbunq pages and resources | [] |
+| | | |
+| app.auth.user | Username to authenticate on admin pages | admin |
+| app.auth.password | Password to authenticate on admin pages | |
 | | | |
 | amazon.paymentMultiplier | Multiply Amazon payment amounts by that value | 1 |
 | | | |
@@ -73,6 +74,8 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | | | |
 | notifications.events.paymentOk | Send notifications of successful payments to user | false |
 | notifications.events.paymentError | Send notifications of failed payments to user | true |
+| | | |
+| routes.ipWhitelist.global | Whitelist of IPs / IP ranges allowed to access Jarbunq | null |
 | | | |
 | strava.clientId | Your OAuth2 client ID on Strava API | |
 | strava.clientSecret | Your OAuth2 client secret on Strava API | |
