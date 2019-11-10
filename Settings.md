@@ -9,7 +9,9 @@ Some of the individual settings are optional, depending on which features you wa
 
 ### Main settings list
 
-Below you'll find the relevant settings that you might want to change. Settings styled in italic are considered advanced and should not be changed in most cases, unless you have specific needs. You can also find some detailed descriptions directly as comments on the settings files.
+To get the full list of settings, it's always best to check the settings files above directly (settings.json, settings.development.json and settings.production.json).
+
+Below you'll find a table with the most relevant settings. Settings styled in italic are considered advanced and should not be changed in most cases, unless you have specific needs.
 
 | key | value | default |
 | --- | ----- | ------- |
@@ -27,7 +29,7 @@ Below you'll find the relevant settings that you might want to change. Settings 
 | bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app | |
 | bunq.api.key | Required, your personal API key from bunq | |
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) | |
-| bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | PRODUCTION |
+| bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | depends on NODE_ENV |
 | bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP | ["*"] |
 | *bunq.api.allowedCallbackIP* | *Array or string, allowed originating APIs to dispatch notifications to Jarbunq* | *185.40.108.0/22* |
 | | | |

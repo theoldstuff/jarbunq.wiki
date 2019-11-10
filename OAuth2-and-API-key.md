@@ -1,5 +1,7 @@
 This is a step-by-step guide on how to get your bunq OAuth2 credentials and API key, using the Android app. If you're using iPhone, the screenshots and instructions might be slightly different.
 
+Before you proceed, if this is your first time playing with the bunq API, it's highly recommended that you check [this guide](https://medium.com/bunq-developers-corner/the-bunq-api-starters-guide-6ce56b12d370) to create a sandbox user. Jarbunq will target the sandbox when your NODE_ENV is not set to "production".
+
 ### OAuth2 credentials
 
 1. Go to the Profile tab, then open Security & Settings [(screenshot)](https://raw.githubusercontent.com/igoramadas/jarbunq/master/docs/screenshots/profile-security.png)
