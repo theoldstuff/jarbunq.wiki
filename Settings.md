@@ -16,7 +16,6 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | key | value | default |
 | --- | ----- | ------- |
 | app.url | Full base URL where the service can be reached | https://bunq.local:8833/ |
-| app.webhookUrl | Optional URL used on webhooks / notification filters | |
 | app.port | Port on which the web server will listen to | 8833 |
 | app.title | The title or name you want to give to the system | Jarbunq |
 | | | |
@@ -42,7 +41,8 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.draftPayment | Use draft payments by default (needs user confirmation on the app) | false |
 | bunq.maxPaymentAmount | Maximum allowed value for any payment made | 800 |
 | bunq.minBalance | Minimum allowed balance on a target account | 1 |
-| bunq.notificationFilters | Enable payment / transaction notifications from bunq to Jarbunq | true |
+| bunq.callbacks.enabled | Enable payment / transaction notifications from bunq to Jarbunq | true |
+| bunq.callbacks.save | Save full original callback body on the database | false |
 | | | |
 
 | email.from | The "from" address of emails sent by the server | |

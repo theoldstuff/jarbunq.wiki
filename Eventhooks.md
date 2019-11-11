@@ -5,7 +5,7 @@ You can easily integrate Jarbunq with other systems by using eventhooks. The con
 ```json
 {
     "eventhooks": {
-        "Bunq.notification": [{
+        "Bunq.callback": [{
             "data": {
                 "eventType": "payment_received",
                 "description": "Rent ABC"
@@ -38,7 +38,7 @@ Each eventhook must contain 2 properties: `data` and `actions`.
 
 #### data
 
-The data contains key / pairs to filter specific event data. The filter can be a partial match, so for instance when receiving a `bunq.notification` with description "Rent from John Doe", setting `description` to "Rent from" or "John Doe" will both work. Comparison is case insensitive.
+The data contains key / pairs to filter specific event data. The filter can be a partial match, so for instance when receiving a `bunq.callback` with description "Rent from John Doe", setting `description` to "Rent from" or "John Doe" will both work. Comparison is case insensitive.
 
 #### actions
 
@@ -70,7 +70,7 @@ Object or array of objects defining the actions to be executed. Each action has 
 
 Below you'll find a list of events triggered by Jarbunq.
 
-#### Bunq.notification
+#### Bunq.callback
 
 When Jarbunq receives a notification from bunq, mostly for payments.
 
@@ -93,7 +93,7 @@ When Jarbunq receives a notification from bunq, mostly for payments.
 
 #### Bunq.getAccounts
 
-#### Bunq.setupNotificationFilters
+#### Bunq.setupCallbacks
 
 #### Notifications.send
 
@@ -170,7 +170,7 @@ You must be careful when setting up eventhooks filters to avoid cascading / loop
 ```json
 {
     "eventhooks": {
-        "Bunq.notification": {
+        "Bunq.callback": {
             "data": {
                 "eventType": "payment_received",
                 "description": "Rent"
