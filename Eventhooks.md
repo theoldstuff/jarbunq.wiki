@@ -91,29 +91,55 @@ When Jarbunq receives a notification from bunq, mostly for payments.
 
 #### Bunq.makePayment
 
+When Jarbunq makes a payment.
+
 #### Bunq.getAccounts
+
+When Jarbunq refreshes the list of user accounts.
 
 #### Bunq.setupCallbacks
 
+When Jarbunq registers the callback URLs (notification filters) at bunq.
+
 #### Notifications.send
+
+When a notification is sent from Jarbunq to the user.
 
 #### Notifications.toEmail
 
+When an email is sent from Jarbunq to the user.
+
 #### EmailAccount.start
+
+When a registered email account starts up.
 
 #### EmailAccount.stop
 
+When a registered email account stops.
+
 #### EmailAccount.processEmail
+
+When new, relevant email arrives on a registered account.
 
 #### EmailManager.start
 
+When the Email Manager starts up.
+
 #### EmailManager.stop
+
+When the Email Manager stops.
 
 #### EmailManager.sendWeeklyReport
 
+When the weekly report email is sent to the user.
+
 #### Strava.refreshToken
 
+When Strava access tokens are refreshed.
+
 #### Strava.payForActivities
+
+When a payment is made for Strava activities.
 
 ## Actions
 
@@ -165,7 +191,7 @@ List of all available options at https://jarbunq.devv.com/interfaces/_types_.ema
 
 ## Avoiding cascading events
 
-You must be careful when setting up eventhooks filters to avoid cascading / looping events. Consider the following payment example:
+Consider the following eventhook example to trigger a payment:
 
 ```json
 {
@@ -187,6 +213,8 @@ You must be careful when setting up eventhooks filters to avoid cascading / loop
 }
 ```
 
-On the sample above, all payments to any of your accounts with the description containing "Rent" will trigger another payment to your "my-rent-alias@email.com" account, passing the same amount and description. But this will retrigger the event, as we're using the same description.
+On the sample above, all payments to any of your accounts with the description containing "Rent" will trigger another payment to your "my-rent-alias@email.com" account, passing the same amount and description. But this will retrigger the event, as we're passing the same description received on the original payment.
 
-Jarbunq has some safety measures in place to avoid duplicate payments by default, but depending on how you have crafted your eventhooks these payments might not be identified as duplicate, and this could cause troubles. On the sample above, it would retrigger the payment only once, and then it would fail with a duplicate payment message, but you would still have 1 undesired payment. To fix this, you could add more fields on the data filter, for instance "accountId" = "0123445".
+Jarbunq has some safety measures in place to avoid duplicate payments by default, but depending on how you have crafted your eventhooks these payments might not be identified as duplicate, and this could cause troubles. On the sample above, it would retrigger the payment only once, and then it would fail with a duplicate payment message, but you would still have 1 undesired payment. To fix this, you could add more fields on the data filter, for instance "accountId" = 0123445.
+
+To sum up, you must be careful when setting up eventhooks filters to avoid cascading / looping events.
