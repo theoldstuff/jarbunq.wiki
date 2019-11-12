@@ -1,14 +1,16 @@
-You can easily integrate Jarbunq with other systems by using eventhooks. The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on event filters.
+You can easily integrate Jarbunq with other systems by using eventhooks. The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on the event filters.
 
 ### Sample eventhooks definition
 
 ```json
 {
     "eventhooks": {
-        "Bunq.callback": [{
+        "Bunq.callback": [
+        {
             "data": {
                 "eventType": "payment_received",
-                "description": "Rent ABC"
+                "description": "Rent ABC",
+                "amount": ["<", 500]
             },
             "actions": [{
                 "payment": {
@@ -19,9 +21,21 @@ You can easily integrate Jarbunq with other systems by using eventhooks. The con
                     "amount": "@@amount"
                 },
                 "email": {
-                    "to": "myfriend@myemail.com",
+                    "to": "my-rent-tracking@myemail.com",
                     "subject": "Payment received",
                     "message": "@@"
+                }
+            }]
+        },
+        {
+            "data": {
+                "eventType": "payment_created",
+                "amount": [">=", 1000]
+            },
+            "actions": [{
+                "email": {
+                    "subject": "Large payment made",
+                    "message": "@@amount"
                 }
             }]
         }],
@@ -34,13 +48,31 @@ You can easily integrate Jarbunq with other systems by using eventhooks. The con
 }
 ```
 
+Now for the sample above:
+
+- Bunq.callback: each payment received on any account, being less than 500 EUR, containing "Rent ABC" on the description, will trigger another payment of the same amount with description "Forward rent" to the account "NL01234567890RENT", and send an email to "my-rent-tracking@myemail.com" with the full notification data on the message body.
+- Bunq.callback: each payment created with the amount of 1000 EUR or higher, will trigger an email to the default user's email with the subject "Large payent made" and only the amount on the message body.
+- Strava.refreshToken: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
+
+## Defining eventhooks
+
 Each eventhook must contain 2 properties: `data` and `actions`.
 
-#### data
+### data
 
-The data contains key / pairs to filter specific event data. The filter can be a partial match, so for instance when receiving a `bunq.callback` with description "Rent from John Doe", setting `description` to "Rent from" or "John Doe" will both work. Comparison is case insensitive.
+The data contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition.
 
-#### actions
+#### Conditions
+
+- **has** Must contain the specified value
+- **eq** Equals to, can also be set as "="
+- **neq** Not equals to, can also be set as "!="
+- **lt** Less than, can also be set as "<"
+- **lte** Less than or equal, can also be set as "<="
+- **gt** Greater than, can also be set as ">"
+- **gte** Greater than or equal, can also be set as ">="
+
+### actions
 
 Object or array of objects defining the actions to be executed. Each action has its own set of properties, which are detailed further down this page. You can also pass values from the event data to the action, by prefixing the field name with a double @@. And to pass the full object from the event to the action, simply set a field to "@@". Some examples for a payment notification from bunq:
 
