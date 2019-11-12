@@ -1,11 +1,11 @@
-Jarbunq uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuration from 4 files:
+Jarbunq uses the [SetMeUp](https://github.com/igoramadas/setmeup) library to handle its configuratio. Config is split mainly into 4 files:
 
 - [settings.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.json) - General settings shared accross all environments
 - [settings.development.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.development.json) - Development and test settings only
 - [settings.production.json](https://raw.githubusercontent.com/igoramadas/jarbunq/master/settings.production.json) - Production settings only
 - **settings.private.json** - This is where you'll make your customisations
 
-Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava features then leave the `strava.accessToken` undefined. If you don't set the SMTP details then no email notifications will be sent.
+Some of the individual settings are optional, depending on which features you want to enable. For instance if you're not interested on the Strava features then you don't need to set anything under `settings.strava`. If you don't set the SMTP details then no email notifications will be sent. And so on.
 
 ### Main settings list
 
@@ -93,7 +93,7 @@ It is also possible to set settings via environment variables. The variable name
 - bunq.api.clientSecret = $SMU_bunq_api_clientSecret
 - strava.api.refreshToken = $SMU_strava_api_refreshToken
 
-On a very basic example, if you want to start the service on a different port, instead of changing the `settings.app.port` on the private settings file you could run:
+On a very basic example, if you want to start the service on a different port, instead of changing the `settings.app.port` on the private settings file, you could run:
 
     $ SMU_app_port=1234 node index.js
 

@@ -19,3 +19,5 @@ Please note that the `$ tsc` step (TypeScript compilation) is only necessary if 
 Now you should see on the console the service modules being initiated. At one point it will print on the console asking for you to open https://bunq.local:8833/login (or whatever hostname and port you have set on the [settings](https://github.com/igoramadas/jarbunq/wiki/Settings)). If you're using the default bunq.local, please make sure this host is added to your HOSTS file!
 
 Open the login page and proceed with the authorisation. You will be redirected to bunq, where you can select the accounts which you want to give permissions to. Once the authorisation is confirmed, you should be redirected to the Jarbunq home page (which shows nothing at the moment, just a static landing page).
+
+All good? Everything working as expected? Then proceed and check [these advices](https://github.com/igoramadas/jarbunq/wiki/Running-in-production) for your production setup.

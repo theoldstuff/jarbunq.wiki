@@ -125,6 +125,21 @@ When Jarbunq receives a notification from bunq, mostly for payments.
 
 When Jarbunq makes a payment.
 
+```json
+{
+    "fromAlias": "string or number, source account, defaults to main account",
+    "toAlias": "string or number, target account",
+    "toName": "string, mandatory if sending to IBAN",
+    "description": "string",
+    "amount": "number",
+    "currency": "string, defaults to EUR",
+    "draft": "boolean, defaults to value of global settings",
+    "notes": "string or string[]"
+}
+```
+
+List of all available properties at https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html
+
 #### Bunq.getAccounts
 
 When Jarbunq refreshes the list of user accounts.
@@ -140,6 +155,8 @@ When a notification is sent from Jarbunq to the user.
 #### Notifications.toEmail
 
 When an email is sent from Jarbunq to the user.
+
+List of all available properties at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
 
 #### EmailAccount.start
 

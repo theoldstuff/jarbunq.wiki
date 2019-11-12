@@ -1,4 +1,4 @@
-Managed to get Jarbunq running on your desired environment? Now it's time to get it production-ready, and to do so there are a few considerations.
+Managed to get Jarbunq running smootly on your dev / test machine? Now it's time to get it production-ready, and to do so there are a few considerations.
 
 ### Prepare the production environment
 
@@ -20,14 +20,14 @@ For instance if you're using pm2 and want to stream the logs to a syslog server,
 
 At the moment there's a very basic Dockerfile included with the repo, that you can use as a basis to create your own Docker image. A fully-working Dockerfile and Docker instructions *might* be provided in the future.
 
-## My production setup
+## My own production setup
 
 Here goes some details of my production setup, which some might find helpful:
 
 #### The server
 
 - Hosted on my Intel NUC home server
-- Running on Node 10.16 / Ubuntu
+- Running on Node 12.13 / Ubuntu 18.04
 - Managed with [pm2](http://pm2.keymetrics.io/), running as a service
 - Dispatching logs to local syslog using the [syslog-logger plugin](https://www.npmjs.com/package/pm2-syslog-logger) pm2 plugin
 - Syslog dispatched to [Papertrail](https://papertrailapp.com/) - running on the free tier there
