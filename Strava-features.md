@@ -24,9 +24,9 @@ Once you have your Strava API app ready, go to https://www.strava.com/settings/a
 
 | Strava API field | Settings Key |
 | ---------------- | ------------ |
-| Client ID | strava.clientId
-| Client Secret | strava.clientSecret |
-| Your Refresh Token | strava.refreshToken |
+| Client ID | strava.api.clientId
+| Client Secret | strava.api.clientSecret |
+| Initial Refresh Token | strava.api.refreshToken |
 
 Still on the API settings page, at the very end please add the hostname you're using to turn Jarbunq on the field "Authorization Callback Domain". By default this is "bunq.local". The port is not needed, only the actual host.
 
