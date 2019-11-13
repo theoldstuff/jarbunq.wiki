@@ -64,13 +64,15 @@ The data contains key / pairs to filter specific event data. The filter value ca
 
 #### Conditions
 
-- **has** Must contain the specified value
+- **has** Must contain the specified value, case insensitive
 - **eq** Equals to, can also be set as "="
 - **neq** Not equals to, can also be set as "!="
 - **lt** Less than, can also be set as "<"
 - **lte** Less than or equal, can also be set as "<="
 - **gt** Greater than, can also be set as ">"
 - **gte** Greater than or equal, can also be set as ">="
+
+Please note that `has` will do a case insensitive match, while `eq` and `neq` are case sensitive. This is important as some fields from bunq might come uppercased (callback category, for example).
 
 ### actions
 
@@ -104,26 +106,32 @@ Below you'll find a list of events triggered by Jarbunq.
 
 #### Bunq.callback
 
-When Jarbunq receives a notification from bunq, mostly for payments.
+When Jarbunq receives a notification from bunq, mostly for payments and card transactions. Expects a [BunqCallback](https://jarbunq.devv.com/interfaces/_types_.bunqcallback.html) object.
 
 ```json
 {
     "category": "string",
     "description": "string",
-    "date": "date",
+    "dateCreated": "date",
+    "dateUpdated": "date, usually right after the dateCreated",
+    "counterparty": "string, name or IBAN",
     "amount": "number",
     "currency": "string",
     "originalAmount": "number",
     "originalCurrency": "string",
     "eventType": "string",
-    "accountId": "number",
-    "city": "string"
+    "accountId": "number, the monetary account ID",
+    "cardId": "number, the user card ID (not the credit card number!)",
+    "cardType": "string, type of card (MAESTRO, MASTERCARD, MASTERCARD_VIRTUAL etc)",
+    "cardLabel": "string, label or description assigned to the card",
+    "clearingStatus": "string, payment clearing status",
+    "location": "string, city or location details"
 }
 ```
 
 #### Bunq.makePayment
 
-When Jarbunq makes a payment.
+When Jarbunq makes a payment. Expects a [PaymentOptions](https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html) object.
 
 ```json
 {
@@ -137,8 +145,6 @@ When Jarbunq makes a payment.
     "notes": "string or string[]"
 }
 ```
-
-List of all available properties at https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html
 
 #### Bunq.getAccounts
 
@@ -154,9 +160,7 @@ When a notification is sent from Jarbunq to the user.
 
 #### Notifications.toEmail
 
-When an email is sent from Jarbunq to the user.
-
-List of all available properties at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
+When an email is sent from Jarbunq to the user. Expects an [EmailNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html) object
 
 #### EmailAccount.start
 
@@ -227,7 +231,7 @@ List of all available options at https://www.npmjs.com/package/request#requestop
 
 #### email
 
-List of all available options at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
+Sends an email.
 
 ```json
 {
@@ -237,6 +241,8 @@ List of all available options at https://jarbunq.devv.com/interfaces/_types_.ema
     "to": "string, target email"
 }
 ```
+
+List of all available options at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
 
 ## Avoiding cascading events
 
