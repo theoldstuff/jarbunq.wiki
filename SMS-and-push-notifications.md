@@ -8,16 +8,22 @@ After creating your account, on the Pushover homepage, copy your "Your User Key"
 
 Now go to the Apps & Plugins tab and then [Create New Application / API Token](https://pushover.net/apps/build). Name it Jarbunq (or whatever name you like), fill in the additional details (description, icon etc) and then click the "Create Application" button. Now on the application details page you should see the "API Token/Key" field with the app token. Copy is value to your `settings.private.json` file, key `notification.push.post.token`.
 
+Finally set the `notification.push.enabled` setting to true.
+
 In the end you should have something like this:
 
 ```json
 {
     "notification": {
-        "post": {
-            "token": "MY-APP-TOKEN",
-            "user": "MY-USER-TOKEN",
-            "device": null // null = all devices, or set to the specific device name
+        "push": {
+            "enabled": true,
+            "post": {
+                "token": "MY-APP-TOKEN",
+                "user": "MY-USER-TOKEN",
+                "device": null // null = all devices, or set to the specific device name
+            }
         }
+
     }
 }
 ```
