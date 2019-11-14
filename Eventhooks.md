@@ -119,6 +119,8 @@ When Jarbunq receives a notification from bunq, mostly for payments and card tra
     "currency": "string",
     "originalAmount": "number",
     "originalCurrency": "string",
+    "feeAmount": "number",
+    "feeCurrency": "string",
     "eventType": "string",
     "accountId": "number, the monetary account ID",
     "cardId": "number, the user card ID (not the credit card number!)",
