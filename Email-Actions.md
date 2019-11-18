@@ -126,7 +126,7 @@ The module must export an async function (or a Promise) expecting two parameters
 - Returns a PaymentOptions object if the result should be a payment
 - Returns null if no payment should be done (or was done inside the action itself)
 - Returns an object {error: message} if there was an error
-- No need to log exception if rejected, this is done already on the EmailAccount
+- No need to log exception if rejected, this is done already on the EmailAccount class
 
 #### Sample my-custom-action.js
 
