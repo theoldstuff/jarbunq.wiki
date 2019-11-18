@@ -45,7 +45,11 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.callbacks.enabled | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | bunq.callbacks.save | Save full original callback body on the database | false |
 | | | |
-
+| database.sizeLimits.payments | Maximum size (item count) of the payments collection | 2000 |
+| database.sizeLimits.processedEmails | Maximum size (item count) of the processedEmails collection | 2000 |
+| database.sizeLimits.stravaPayments | Maximum size (item count) of the stravaPayments collection | 2000 |
+| database.sizeLimits.callbacks | Maximum size (item count) of the callbacks collection | 1000 |
+| | | |
 | email.from | The "from" address of emails sent by the server | |
 | email.to | The default destination address of emails sent | |
 | email.markAsRead | Mark processed messages as read | true |
