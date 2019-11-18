@@ -35,6 +35,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.accounts.main | Alias of your main account where funds are taken | |
 | bunq.accounts.amazon | Alias of the Amazon credit card account | |
 | bunq.accounts.strava | Alias of the account to where Strava savings should be made | |
+| bunq.accounts.zalando | Alias of the account for Zalando pay-later invoices | |
 | | | |
 | bunq.addPaymentNotes | Add notes to payments made by Jarbunq | true |
 | bunq.disablePayments | Set to true to disable payments altogether | false |
