@@ -60,7 +60,7 @@ Each eventhook must contain 2 properties: `data` and `actions`.
 
 ### data
 
-The data contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition.
+Data filters, contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition.
 
 #### Conditions
 
@@ -162,7 +162,7 @@ When a notification is sent from Jarbunq to the user.
 
 #### Notifications.toEmail
 
-When an email is sent from Jarbunq to the user. Expects an [EmailNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html) object
+When an email is sent from Jarbunq to the user. Expects an [EmailNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html) object.
 
 #### EmailAccount.start
 
@@ -200,7 +200,7 @@ When a payment is made for Strava activities.
 
 #### payment
 
-Makes a payment to the specified counterparty.
+Makes a payment to the specified counterparty. To use this action in conjuction to `Bunq.callbacks`, you **must** deefine data filters for the incoming callbacks.
 
 ```json
 {
