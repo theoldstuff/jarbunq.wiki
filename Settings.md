@@ -78,8 +78,8 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
 | email.rules[].body | Email body must contain this string to trigger the rule | |
 | | | |
-| notification.events.paymentOk | Send notifications of successful payments to user | false |
-| notification.events.paymentError | Send notifications of failed payments to user | true |
+| notification.events.paymentSuccess | Send notifications of successful Jarbunq payments to user | true |
+| notification.events.paymentError | Send notifications of failed Jarbunq payments to user | true |
 | | | |
 | notification.push.enabled | Enable push notifications, [more info...](https://github.com/igoramadas/jarbunq/wiki/SMS-and-push-notifications) | false |
 | notification.push.url | Full URL of the push notification service | Pushover |
