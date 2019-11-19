@@ -42,7 +42,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.maxPaymentAmount | Maximum allowed value for any payment made | 800 |
 | bunq.minBalance | Minimum allowed balance on a target account | 1 |
 | bunq.callbacks.enabled | Enable payment / transaction notifications from bunq to Jarbunq | true |
-| bunq.callbacks.save | Save full original callback body on the database | false |
+| bunq.callbacks.saveRaw | Save full original callback body (as .rawBody) on the database | false |
 | | | |
 | database.sizeLimits.payments | Maximum size of the payments collection | 2000 |
 | database.sizeLimits.processedEmails | Maximum size of the processedEmails collection | 2000 |
