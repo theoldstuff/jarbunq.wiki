@@ -30,7 +30,6 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.api.cryptoKey | Your random 16 byte encryption hex key [(generate one)](https://www.allkeysgenerator.com/Random/Security-Encryption-Key-Generator.aspx) | |
 | bunq.api.environment | The bunq API environment, "PRODUCTION" or "SANDBOX" | depends on NODE_ENV |
 | bunq.api.ips | Array of allowed IPs, ["*"] to allow any IP, or null to allow current IP | ["*"] |
-| *bunq.api.allowedCallbackIP* | *Array or string, allowed originating APIs to dispatch notifications to Jarbunq* | *185.40.108.0/22* |
 | | | |
 | bunq.accounts.main | Alias of your main account where funds are taken | |
 | bunq.accounts.amazon | Alias of the Amazon credit card account | |
@@ -45,10 +44,10 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.callbacks.enabled | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | bunq.callbacks.save | Save full original callback body on the database | false |
 | | | |
-| database.sizeLimits.payments | Maximum size (item count) of the payments collection | 2000 |
-| database.sizeLimits.processedEmails | Maximum size (item count) of the processedEmails collection | 2000 |
-| database.sizeLimits.stravaPayments | Maximum size (item count) of the stravaPayments collection | 2000 |
-| database.sizeLimits.callbacks | Maximum size (item count) of the callbacks collection | 1000 |
+| database.sizeLimits.payments | Maximum size of the payments collection | 2000 |
+| database.sizeLimits.processedEmails | Maximum size of the processedEmails collection | 2000 |
+| database.sizeLimits.stravaPayments | Maximum size of the stravaPayments collection | 2000 |
+| database.sizeLimits.callbacks | Maximum size of the callbacks collection | 1000 |
 | | | |
 | email.from | The "from" address of emails sent by the server | |
 | email.to | The default destination address of emails sent | |
@@ -73,7 +72,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | email.accounts..password | Password for the IMAP server, ie. app password from Google | |
 | email.accounts..tls | Set true to use TLS, otherwise false, ie. true if using Gmail | |
 | | | |
-| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/jarbunq/wiki/Settings:-rules) | |
+| email.rules | Array of email rules, [more info...](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-rules) | |
 | email.rules[].action | Filename of an existing .ts action file under /src/email-actions | |
 | email.rules[].from | The "from" address that should trigger the rule | |
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
@@ -82,7 +81,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | notification.events.paymentOk | Send notifications of successful payments to user | false |
 | notification.events.paymentError | Send notifications of failed payments to user | true |
 | | | |
-| notification.push.enabled | Enable push notifications (if configured) | false |
+| notification.push.enabled | Enable push notifications, [more info...](https://github.com/igoramadas/jarbunq/wiki/SMS-and-push-notifications) | false |
 | notification.push.url | Full URL of the push notification service | Pushover |
 | notification.push.subjectField | Name of the subject field on the push service | title |
 | notification.push.messageField | Name of the message field on the push service | message |
@@ -91,7 +90,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | routes.ipWhitelist.global | Whitelist of IPs / ranges allowed to access Jarbunq | null |
 | routes.ipWhitelist.$route | Whitelist of IPs / ranges allowed to access the specified $route | |
 | | | |
-| strava.api.clientId | Your OAuth2 client ID on Strava API | |
+| strava.api.clientId | Your OAuth2 client ID on Strava API, [more info...](https://github.com/igoramadas/jarbunq/wiki/Strava-features) | |
 | strava.api.clientSecret | Your OAuth2 client secret on Strava API | |
 | strava.api.refreshToken | Your initial OAuth2 refresh token from Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
