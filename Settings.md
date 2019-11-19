@@ -79,10 +79,17 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | email.rules[].subject | Subject must contain this string to trigger the rule | |
 | email.rules[].body | Email body must contain this string to trigger the rule | |
 | | | |
-| notifications.events.paymentOk | Send notifications of successful payments to user | false |
-| notifications.events.paymentError | Send notifications of failed payments to user | true |
+| notification.events.paymentOk | Send notifications of successful payments to user | false |
+| notification.events.paymentError | Send notifications of failed payments to user | true |
 | | | |
-| routes.ipWhitelist.global | Whitelist of IPs / IP ranges allowed to access Jarbunq | null |
+| notification.push.enabled | Enable push notifications (if configured) | false |
+| notification.push.url | Full URL of the push notification service | Pushover |
+| notification.push.subjectField | Name of the subject field on the push service | title |
+| notification.push.messageField | Name of the message field on the push service | message |
+| notification.push.post | Object with additional key / values to be posted to the push service | null |
+| | | |
+| routes.ipWhitelist.global | Whitelist of IPs / ranges allowed to access Jarbunq | null |
+| routes.ipWhitelist.$route | Whitelist of IPs / ranges allowed to access the specified $route | |
 | | | |
 | strava.api.clientId | Your OAuth2 client ID on Strava API | |
 | strava.api.clientSecret | Your OAuth2 client secret on Strava API | |
