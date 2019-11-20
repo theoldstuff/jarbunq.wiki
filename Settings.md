@@ -90,12 +90,18 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | routes.ipWhitelist.global | Whitelist of IPs / ranges allowed to access Jarbunq | null |
 | routes.ipWhitelist.$route | Whitelist of IPs / ranges allowed to access the specified $route | |
 | | | |
+| scheduler.ignoreDelayed | Ignore delayed scheduled jobs (true) or run then anyways (false) | false |
+| | | |
 | strava.api.clientId | Your OAuth2 client ID on Strava API, [more info...](https://github.com/igoramadas/jarbunq/wiki/Strava-features) | |
 | strava.api.clientSecret | Your OAuth2 client secret on Strava API | |
 | strava.api.refreshToken | Your initial OAuth2 refresh token from Strava API | |
 | strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 16:00 |
+| | | |
+| zalando.autoScheduleDays | Schedule Zalando invoices to be paid automatically after X days (0 or false to disable) | 12 |
+| zalando.iban | IBAN of the target Zalando accounts, default is the official for Germany | DE86210700200123010101 |
+| zalando.name | Payee (full company name) of the Zalando account | Zalando Payments GmbH |
 
 ### Settings from environment variables
 
