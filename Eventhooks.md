@@ -158,11 +158,15 @@ When Jarbunq registers the callback URLs (notification filters) at bunq.
 
 #### Notifications.send
 
-When a notification is sent from Jarbunq to the user.
+When a notification is sent from Jarbunq to the user. Please note that this is a wrapper for email and push notifications, sending to one or another depending on settings. So it will also trigger a `toEmail` or `toPush`.
 
 #### Notifications.toEmail
 
 When an email is sent from Jarbunq to the user. Expects an [EmailNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html) object.
+
+#### Notifications.toPush
+
+When a push notification is sent from Jarbunq to the user. Expects a [PushNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.pushnotificationoptions.html) object.
 
 #### EmailAccount.start
 
