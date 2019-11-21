@@ -55,7 +55,8 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | email.weeklyReports | Send weekly payment reports to account owner | true |
 | *email.checkSecurity* | *Check email headers for SPF / DKIM before processing* | *true* |
 | *email.fetchHours* | *Fetch emails from the last X hours when starting the app* | *24* |
-| *email.retryInterval* | *Retry after X milliseconds when fetching emails fails* | *30000* |
+| *email.maxRetry* | *How many times should the client try to connect before aborting?* | *5* |
+| *email.retryInterval* | *Retry after X milliseconds when fetching emails fails* | *120000* |
 | | | |
 | email.smtp.host | Hostname of the SMTP server, ie. smtp.gmail.com | |
 | email.smtp.port | Hostname of the SMTP server, ie. 465 | |
