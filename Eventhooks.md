@@ -292,4 +292,6 @@ On the sample above, all payments to any of your accounts with the description c
 
 Jarbunq has some safety measures in place to avoid duplicate payments by default, but depending on how you have crafted your eventhooks these payments might not be identified as duplicate, and this could cause troubles. On the sample above, it would retrigger the payment only once, and then it would fail with a duplicate payment message, but you would still have 1 undesired payment. To fix this, you could add more fields on the data filter, for instance "accountId" = 0123445.
 
+Another common sample of (not really cascading) duplicates is regarding payment notifications. If you have `notification.events.paymentSuccess` set to true, you'll get push notifications for all sucessful payments made via Jarbunq. So if you have an eventhook with a `push` action, you'll end up receiving 2 notifications for the same payment, even thou their contents might be different.
+
 To sum up, you must be careful when setting up eventhooks filters to avoid cascading / looping events.
