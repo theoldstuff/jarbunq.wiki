@@ -33,9 +33,9 @@ You can easily integrate Jarbunq with other systems by using eventhooks. The con
                 "amount": [">=", 1000]
             },
             "actions": [{
-                "email": {
-                    "subject": "Large payment made",
-                    "message": "@@amount"
+                "push": {
+                    "subject": "Large payment made: ${amount}",
+                    "message": "A payment of ${amount} ${currency} was made to ${counterparty}!"
                 }
             }]
         }],
@@ -76,7 +76,7 @@ Please note that `has` will do a case insensitive match, while `eq` and `neq` ar
 
 ### actions
 
-Object or array of objects defining the actions to be executed. Each action has its own set of properties, which are detailed further down this page. You can also pass values from the event data to the action, by prefixing the field name with a double @@. And to pass the full object from the event to the action, simply set a field to "@@".
+Object or array of objects defining the actions to be executed. Each action has its own set of properties, which are detailed further down this page. You can also pass values from the event data to the action, by prefixing the field name with a double `@@`. And to pass the full object from the event to the action, simply set a field to `@@`. You can also use TypeScript style string templates, using `${property}` tags to be replaced with values from the event's data.
 
 Available actions:
 
@@ -100,14 +100,14 @@ Some examples for a payment notification (callback) received from bunq:
             "uri": "https://some.endpoint.com/hello",
             "body": "@@"
         },
-        // Send full callback body via email...
+        // Send message via email...
         "email": {
             "subject": "Callback from bunq",
-            "message": "@@"
+            "message": "Payment of ${amount}: ${description}"
         },
-        // Send full callback body via push notification...
+        // Send a push notification...
         "push": {
-            "subject": "Callback from bunq",
+            "subject": "${amount} ${currency} received",
             "message": "@@"
         }
     }
