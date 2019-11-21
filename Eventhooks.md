@@ -76,7 +76,16 @@ Please note that `has` will do a case insensitive match, while `eq` and `neq` ar
 
 ### actions
 
-Object or array of objects defining the actions to be executed. Each action has its own set of properties, which are detailed further down this page. You can also pass values from the event data to the action, by prefixing the field name with a double @@. And to pass the full object from the event to the action, simply set a field to "@@". Some examples for a payment notification from bunq:
+Object or array of objects defining the actions to be executed. Each action has its own set of properties, which are detailed further down this page. You can also pass values from the event data to the action, by prefixing the field name with a double @@. And to pass the full object from the event to the action, simply set a field to "@@".
+
+Available actions:
+
+- **payment** Make a payment
+- **url** Make a REST call (webhook)
+- **email** Send an email
+- **push** Send a push notification
+
+Some examples for a payment notification (callback) received from bunq:
 
 ```json
 {
@@ -86,15 +95,20 @@ Object or array of objects defining the actions to be executed. Each action has 
             "amount": "@@amount",
             "description": "@@description"
         },
-        // Send full notification body via email...
-        "email": {
-
-            "message": "@@"
-        },
         // Post full notification body to another endpoint...
         "url": {
             "uri": "https://some.endpoint.com/hello",
             "body": "@@"
+        },
+        // Send full callback body via email...
+        "email": {
+            "subject": "Callback from bunq",
+            "message": "@@"
+        },
+        // Send full callback body via push notification...
+        "push": {
+            "subject": "Callback from bunq",
+            "message": "@@"
         }
     }
 }
