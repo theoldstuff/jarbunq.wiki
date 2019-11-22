@@ -1,102 +1,14 @@
 Jarbunq can connect to your [email accounts](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-accounts), process incoming messages and trigger actions based on your predefined [rules](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-rules).
 
-It comes with a few default email actions (Generic, Amazon.de, LBB and Zalando), and you can also create your own. Some actions might have no default rules (generic for example). Others will have some defaults (amazon-de and lbb). But you can always override the default rules by adding your own.
+It comes with a few default email actions and you can also create your own. Some actions might have no default rules (generic for example). Others will have some defaults (amazon-de and lbb). But you can always override the default rules by adding your own.
 
-### generic
+## Default actions
 
-The `generic` action can transfer an amount from one account to the other, depending on the rules. If no fixed amount is set, it will parse the email body for known strings (Order Total, Order Amount, Total Amount etc...) and try to figure out the total amount to be transferred.
-
-```json
-{
-    "action": "generic",
-    "from": "my-friend@gmail.com",
-    "subject": "Sharing the bunq pack",
-    "toAlias": "my-account-alias@gmail.com",
-    "amount": 15
-}
-```
-
-On the sample above, whenever an email from "my-friend@gmail.com" with subject "Sharing the bunq pack" arrives, a fixed amount of 15 EUR will be sent from your mail account to your "my-account-alias@gmail.com" account.
-
-### amazon-de
-
-The `amazon-de` action will parse incoming order confirmations from Amazon.de (in English), and transfer the order amount from your main account to the "amazon" bunq account.
-
-```json
-{
-    "action": "amazon-de"
-    // default from: "bestellbestaetigung@amazon.de"
-    // default subject: "Amazon.de order"
-}
-```
-
-To use this feature, you'll need to define the target account for the Amazon transfers on the `bunq.accounts.amazon` setting. For example if you create a bunq account "Amazon Card" and give it the alias "my-amazon-account@myemail.com", then it would look like this:
-
-```json
-{
-    "bunq": {
-        "accounts": {
-            "amazon": "my-amazon-account@myemail.com"
-        }
-    }
-}
-```
-
-You can also set a payment multiplier to transfer more than the actual order amount, by setting the `settings.amazon.paymentMultiplier` value. For example, to add 0.5% on top of order amounts, set it to 1.001.
-
-### amazon-de-refund
-
-The `amazon-de-refund` action will parse incoming order refunds from Amazon.de (in English), and ask to transfer the refund amount from the "amazon" account to your main account, as a draft payment.
-
-```json
-{
-    "action": "amazon-de-refund"
-    // default from: "rueckgabe@amazon.de"
-    // default subject: "Your refund"
-    // default body: "complete"
-}
-```
-
-Just like the `amazon-de` action, this also needs you to define the `bunq.accounts.amazon` setting.
-
-### lbb
-
-The `lbb` action will parse incoming emails from the Amazon Credit Card issued by LBB, and check if your Amazon bunq account has enough funds to pay the bill and transfer the difference (if needed).
-
-```json
-{
-    "action": "lbb"
-    // default from: "noreply@lbb.de"
-    // default subject: "Kreditkarten-Abrechnung online"
-}
-```
-
-It also needs the `bunq.accounts.amazon` setting, just like the "amazon-de" and "amazon-de-refund" actions above.
-
-### zalando-de
-
-The `zalando-de` action will parse incoming order confirmations from Zalando.de (in English), to be paid via invoice, and transfer the order amount from your main account to the "zalando" bunq account.
-
-```json
-{
-    "action": "zalando-de"
-    // default from: "info@service-mail.zalando.de"
-    // default subject: "Thanks for your order"
-    // default body: "pay for your order"
-}
-```
-
-To use this feature, you'll need to define the target account for the Zalando invoice transfers on the `bunq.accounts.zalando` setting. For example if you create a bunq account "Zalando Invoices" and give it the alias "my-zalando-account@myemail.com", then it would look like this:
-
-```json
-{
-    "bunq": {
-        "accounts": {
-            "zalando": "my-zalando-account@myemail.com"
-        }
-    }
-}
-```
+- **[amazon-de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de)** Order confirmations from Amazon.de
+- **[amazon-de-refund](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de-refund)** Order refunds from Amazon.de
+- **[lbb](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-lbb)** Bill email notifications from LBB (Amazon's Credit Card provider)
+- **[zalando-de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-zalando-de)** Order confirmations from Zalando.de to be paid via invoice
+- **[generic](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-generic)** Generic email action
 
 ## Marking email as read
 
