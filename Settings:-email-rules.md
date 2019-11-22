@@ -29,19 +29,19 @@ The sample below has 2 rules: one for order confirmations from Amazon.de, and an
 
 ## Rule options
 
-#### action (string)
+### action (string)
 
 The name of the javascript file on [/lib/email-actions](https://github.com/igoramadas/jarbunq/tree/master/lib/email-actions) that will process the email. Please note that if you're writing the action file in TypeScript, you'll use the [/src/email-actions](https://github.com/igoramadas/jarbunq/tree/master/src/email-actions) instead.
 
-#### from (array, string)
+### from (array, string)
 
 A single email or array containing the sender emails that should trigger this rule.
 
-#### subject (string)
+### subject (string)
 
 Trigger the rule if the subject contains this specified string.
 
-#### body (string)
+### body (string)
 
 Trigger the rule if the message body contains this specified string.
 

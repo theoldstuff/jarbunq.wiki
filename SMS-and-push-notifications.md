@@ -20,7 +20,7 @@ In the end you should have something like this:
             "post": {
                 "token": "MY-APP-TOKEN",
                 "user": "MY-USER-TOKEN",
-                "device": null // null = all devices, or set to the specific device name
+                "device": "device-name, or null"
             }
         }
 

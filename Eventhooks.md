@@ -1,4 +1,4 @@
-You can easily integrate Jarbunq with other systems by using eventhooks. The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on the event filters.
+You can easily extend and integrate Jarbunq with other systems by using eventhooks. The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on event filters.
 
 ### Sample eventhooks definition
 
@@ -48,11 +48,11 @@ You can easily integrate Jarbunq with other systems by using eventhooks. The con
 }
 ```
 
-Now for the sample above:
+On the sample above:
 
-- Bunq.callback: each payment received on any account, being less than 500 EUR, containing "Rent ABC" on the description, will trigger another payment of the same amount with description "Forward rent" to the account "NL01234567890RENT", and send an email to "my-rent-tracking@myemail.com" with the full notification data on the message body.
-- Bunq.callback: each payment created with the amount of 1000 EUR or higher, will trigger an email to the default user's email with the subject "Large payent made" and only the amount on the message body.
-- Strava.refreshToken: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
+- **Bunq.callback**:  each payment received on any account, being less than 500 EUR, containing "Rent ABC" on the description, will trigger another payment of the same amount with description "Forward rent" to the account "NL01234567890RENT", and send an email to "my-rent-tracking@myemail.com" with the full notification data on the message body.
+- **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an email to the default user's email with the subject "Large payent made" and a summary of the payment as the message body.
+- **Strava.refreshToken**: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
 
 ## Defining eventhooks
 
@@ -60,11 +60,11 @@ Each eventhook must contain 2 properties: `data` and `actions`.
 
 ### data
 
-Data filters, contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition.
+Data filters, contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition and compare as string.
 
 #### Conditions
 
-- **has** Must contain the specified value, case insensitive
+- **has** Must contain the specified value (case insensitive)
 - **eq** Equals to, can also be set as "="
 - **neq** Not equals to, can also be set as "!="
 - **lt** Less than, can also be set as "<"
@@ -90,22 +90,18 @@ Some examples for a payment notification (callback) received from bunq:
 ```json
 {
     "actions": {
-        // Forward payment with same amount and description to another account...
         "payment": {
             "amount": "@@amount",
             "description": "@@description"
         },
-        // Post full notification body to another endpoint...
         "url": {
             "uri": "https://some.endpoint.com/hello",
             "body": "@@"
         },
-        // Send message via email...
         "email": {
             "subject": "Callback from bunq",
             "message": "Payment of ${amount}: ${description}"
         },
-        // Send a push notification...
         "push": {
             "subject": "${amount} ${currency} received",
             "message": "@@"
@@ -116,9 +112,9 @@ Some examples for a payment notification (callback) received from bunq:
 
 ## Events
 
-Below you'll find a list of events triggered by Jarbunq.
+Below you'll find a list of events triggered by Jarbunq that you can listen to and trigger actions.
 
-#### Bunq.callback
+### Bunq.callback
 
 When Jarbunq receives a notification from bunq, mostly for payments and card transactions. Expects a [BunqCallback](https://jarbunq.devv.com/interfaces/_types_.bunqcallback.html) object.
 
@@ -145,7 +141,7 @@ When Jarbunq receives a notification from bunq, mostly for payments and card tra
 }
 ```
 
-#### Bunq.makePayment
+### Bunq.makePayment
 
 When Jarbunq makes a payment. Expects a [PaymentOptions](https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html) object.
 
@@ -162,61 +158,61 @@ When Jarbunq makes a payment. Expects a [PaymentOptions](https://jarbunq.devv.co
 }
 ```
 
-#### Bunq.getAccounts
+### Bunq.getAccounts
 
 When Jarbunq refreshes the list of user accounts.
 
-#### Bunq.setupCallbacks
+### Bunq.setupCallbacks
 
 When Jarbunq registers the callback URLs (notification filters) at bunq.
 
-#### Notifications.send
+### Notifications.send
 
 When a notification is sent from Jarbunq to the user. Please note that this is a wrapper for email and push notifications, sending to one or another depending on settings. So it will also trigger a `toEmail` or `toPush`.
 
-#### Notifications.toEmail
+### Notifications.toEmail
 
 When an email is sent from Jarbunq to the user. Expects an [EmailNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html) object.
 
-#### Notifications.toPush
+### Notifications.toPush
 
 When a push notification is sent from Jarbunq to the user. Expects a [PushNotificationOptions](https://jarbunq.devv.com/interfaces/_types_.pushnotificationoptions.html) object.
 
-#### EmailAccount.start
+### EmailAccount.start
 
 When a registered email account starts up.
 
-#### EmailAccount.stop
+### EmailAccount.stop
 
 When a registered email account stops.
 
-#### EmailAccount.processEmail
+### EmailAccount.processEmail
 
 When new, relevant email arrives on a registered account.
 
-#### EmailManager.start
+### EmailManager.start
 
 When the Email Manager starts up.
 
-#### EmailManager.stop
+### EmailManager.stop
 
 When the Email Manager stops.
 
-#### EmailManager.sendWeeklyReport
+### EmailManager.sendWeeklyReport
 
 When the weekly report email is sent to the user.
 
-#### Strava.refreshToken
+### Strava.refreshToken
 
 When Strava access tokens are refreshed.
 
-#### Strava.payForActivities
+### Strava.payForActivities
 
 When a payment is made for Strava activities.
 
 ## Actions
 
-#### payment
+### payment
 
 Makes a payment to the specified counterparty. To use this action in conjuction to `Bunq.callbacks`, you **must** deefine data filters for the incoming callbacks.
 
@@ -235,7 +231,7 @@ Makes a payment to the specified counterparty. To use this action in conjuction 
 
 List of all available options at https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html
 
-#### url
+### url
 
 Calls the specified URL. If you define it as a simple string, it will POST the data passed on the event to the specified URL. Or you can set the full options, according to the `request` module.
 
@@ -249,7 +245,7 @@ Calls the specified URL. If you define it as a simple string, it will POST the d
 
 List of all available options at https://www.npmjs.com/package/request#requestoptions-callback
 
-#### email
+### email
 
 Sends an email.
 
@@ -263,6 +259,19 @@ Sends an email.
 ```
 
 List of all available options at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
+
+### push
+
+Sends a push notification.
+
+```json
+{
+    "subject": "string",
+    "message": "string"
+}
+```
+
+List of all available options at https://jarbunq.devv.com/interfaces/_types_.pushnotificationoptions.html
 
 ## Avoiding cascading events
 
