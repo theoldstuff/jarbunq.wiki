@@ -1,7 +1,7 @@
 
 # amazon-de
 
-The `amazon-de` action will parse incoming order confirmations from Amazon.de (in English), and transfer the order amount from your main account to the "amazon" bunq account.
+The `amazon-de` email action will parse incoming order confirmations from Amazon.de (in English), and transfer the order amount from your main account to the "amazon" bunq account.
 
 ### Default configuration
 

@@ -1,7 +1,7 @@
 
 # zalando-de
 
-The `zalando-de` action will parse incoming order confirmations from Zalando.de (in English), to be paid via invoice, and transfer the order amount from your main account to the "zalando" bunq account. It might also create a draft payment a few days later asking you to pay the invoie automatically, depending on your settings.
+The `zalando-de` email action will parse incoming order confirmations from Zalando.de (in English), to be paid via invoice, and transfer the order amount from your main account to the "zalando" bunq account. It might also create a draft payment a few days later asking you to pay the invoie automatically, depending on your settings.
 
 ### Default configuration
 

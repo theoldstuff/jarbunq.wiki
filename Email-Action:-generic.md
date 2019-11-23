@@ -1,8 +1,8 @@
 # generic
 
-The `generic` action can transfer an amount from one account to the other, depending on the rules. If no fixed amount is set, it will parse the email body for known strings (Order Total, Order Amount, Total Amount etc...) and try to figure out the total amount to be transferred.
+The `generic` email action can transfer an amount from one account to the other, depending on the rules. If no fixed amount is set, it will parse the email body for known strings (Order Total, Order Amount, Total Amount etc...) and try to figure out the total amount to be transferred.
 
-The `generic` action has no default options.
+The `generic` email action has no default options.
 
 ### Sample configuration
 

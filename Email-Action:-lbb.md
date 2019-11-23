@@ -1,7 +1,7 @@
 
 # lbb
 
-The `lbb` action will parse incoming emails from the Amazon Credit Card issued by LBB, and check if your "amazon" bunq account has enough funds to pay the bill. It will top-up the account if needed.
+The `lbb` email action will parse incoming emails from the Amazon Credit Card issued by LBB, and check if your "amazon" bunq account has enough funds to pay the bill. It will top-up the account if needed.
 
 ### Default configuration
 
