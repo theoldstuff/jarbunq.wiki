@@ -96,7 +96,8 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | strava.api.clientId | Your OAuth2 client ID on Strava API, [more info...](https://github.com/igoramadas/jarbunq/wiki/Strava-features) | |
 | strava.api.clientSecret | Your OAuth2 client secret on Strava API | |
 | strava.api.refreshToken | Your initial OAuth2 refresh token from Strava API | |
-| strava.payments.pricePerKm | How much you want to save for each kilometer | 0.03 |
+| strava.payments.pricePerKm | How much you want to save for each kilometer (distance) | 0.05 |
+| strava.payments.pricePerClimbedKm | How much you want to save for each kilometer climbed (elevation) | 0.25 |
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 16:00 |
 | | | |

@@ -1,4 +1,15 @@
-Jarbunq can auto save some money from your main account to your desired savings account automatically, based on your daily or weekly mileage on Strava.
+Jarbunq can auto save some money from your main account to your desired savings account automatically, based on your daily or weekly mileage on Strava. The actual amounts (in EUR) to be saved are set on the `pricePerKm` and `pricePerClimbedKm` settings, like below:
+
+```json
+{
+    "strava": {
+        "payments": {
+            "pricePerKm": 0.05,
+            "pricePerClimbedKm": 0.25
+        }
+    }
+}
+```
 
 ### Your Strava bunq account
 
