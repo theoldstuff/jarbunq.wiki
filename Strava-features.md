@@ -5,7 +5,7 @@ Jarbunq can auto save some money from your main account to your desired savings 
     "strava": {
         "payments": {
             "pricePerKm": 0.05,
-            "pricePerClimbedKm": 0.25
+            "pricePerClimbedKm": 0.75
         }
     }
 }
