@@ -101,7 +101,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | strava.payments.interval | Pay "weekly" on Mondays, can also be set do "daily" | weekly |
 | strava.payments.time | Time when the transfer should be made | 16:00 |
 | | | |
-| zalando.autoScheduleDays | Schedule Zalando invoices to be paid automatically after X days (0 or false to disable) | 12 |
+| zalando.autoScheduleDays | Schedule Zalando invoices to be paid automatically after X days (0 or false to disable) | 10 |
 | zalando.iban | IBAN of the target Zalando accounts, default is the official for Germany | DE86210700200123010101 |
 | zalando.name | Payee (full company name) of the Zalando account | Zalando Payments GmbH |
 
