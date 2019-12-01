@@ -1,4 +1,6 @@
-You can easily extend and integrate Jarbunq with other systems by using eventhooks. The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on event filters.
+Using eventhooks you can automate payments and actions based on rules. For example, make transfer from one bunq account to another when specific payments are made. Or send a push notification when you get paid by someone. Or whatever you have in mind :-)
+
+The concept is quite simple: you listen to events triggered on Jarbunq, and execute actions based on event / data filters.
 
 ### Sample eventhooks definition
 
@@ -8,34 +10,38 @@ You can easily extend and integrate Jarbunq with other systems by using eventhoo
         "Bunq.callback": [
         {
             "data": {
-                "eventType": "payment_received",
-                "description": "Rent ABC",
-                "amount": ["<", 500]
+                "eventType": "mutation_received",
+                "accountName": "Main Account",
+                "description": "salary"
             },
             "actions": [{
-                "payment": {
+                "balanceTransfer": {
                     "fromAlias": "my-main-account@myemail.com",
-                    "toAlias": "NL01234567890RENT",
-                    "toName": "John Doe",
-                    "description": "Forward rent",
-                    "amount": "@@amount"
+                    "toAlias": "my-savings-account@myemail.com",
+                    "description": "Remaining balance auto saving",
+                    "amount": 0.9
                 },
-                "email": {
-                    "to": "my-rent-tracking@myemail.com",
-                    "subject": "Payment received",
-                    "message": "@@"
+                "push": {
+                    "subject": "Monthly auto savings",
+                    "message": "Salary received: ${amount}, 90% of current balance auto saved to savings account."
                 }
             }]
         },
         {
             "data": {
-                "eventType": "payment_created",
+                "eventType": "mutation_created",
                 "amount": [">=", 1000]
             },
             "actions": [{
-                "push": {
+                "payment": {
+                    "fromAlias": "my-main-account@myemail.com",
+                    "toAlias": "my-savings-account@myemail.com",
+                    "description": "High spending auto saving",
+                    "amount": "10"
+                },
+                "email": {
                     "subject": "Large payment made: ${amount}",
-                    "message": "A payment of ${amount} ${currency} was made to ${counterparty}!"
+                    "message": "A payment of ${amount} ${currency} was made to ${counterparty}. Auto saved 10 EUR to savings account."
                 }
             }]
         }],
@@ -50,8 +56,8 @@ You can easily extend and integrate Jarbunq with other systems by using eventhoo
 
 On the sample above:
 
-- **Bunq.callback**:  each payment received on any account, being less than 500 EUR, containing "Rent ABC" on the description, will trigger another payment of the same amount with description "Forward rent" to the account "NL01234567890RENT", and send an email to "my-rent-tracking@myemail.com" with the full notification data on the message body.
-- **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an email to the default user's email with the subject "Large payent made" and a summary of the payment as the message body.
+- **Bunq.callback**: when you receive a payment containing "salary" on your "Main Account", transfer 90% of the remaining balance on that main account to your savings account, and send a push notification confirming that salary was received.
+- **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an automated payment of 10 EUR to the savings account, and send an email to the user with subject "Large payent made" and a summary of the payment as the message body.
 - **Strava.refreshToken**: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
 
 ## Defining eventhooks
@@ -60,11 +66,11 @@ Each eventhook must contain 2 properties: `data` and `actions`.
 
 ### data
 
-Data filters, contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition and compare as string.
+Data filters, contains key / pairs to filter specific event data. The filter value can be either a primitive value (string, number, boolean...) or an array with 2 indexes: first the condition, and second the actual value. If you set as a primitive value, then it will assume the default `has` condition and compare it as string.
 
 #### Conditions
 
-- **has** Must contain the specified value (case insensitive)
+- **has** Must contain the specified value
 - **eq** Equals to, can also be set as "="
 - **neq** Not equals to, can also be set as "!="
 - **lt** Less than, can also be set as "<"
@@ -72,7 +78,7 @@ Data filters, contains key / pairs to filter specific event data. The filter val
 - **gt** Greater than, can also be set as ">"
 - **gte** Greater than or equal, can also be set as ">="
 
-Please note that `has` will do a case insensitive match, while `eq` and `neq` are case sensitive. This is important as some fields from bunq might come uppercased (callback category, for example).
+Please note that `has` will do a case insensitive match, while `eq` and `neq` are case sensitive. This is important as some fields from bunq might come uppercased (callback event type, for example).
 
 ### actions
 
@@ -80,10 +86,11 @@ Object or array of objects defining the actions to be executed. Each action has 
 
 Available actions:
 
-- **payment** Make a payment
-- **url** Make a REST call (webhook)
+- **payment** Make a payment from a bunq account to any other account
+- **balanceTransfer** Transfer balance from one account to another
 - **email** Send an email
 - **push** Send a push notification
+- **url** Make a REST call (webhook)
 
 Some examples for a payment notification (callback) received from bunq:
 
@@ -93,6 +100,11 @@ Some examples for a payment notification (callback) received from bunq:
         "payment": {
             "amount": "@@amount",
             "description": "@@description"
+        },
+        "balanceTransfer": {
+            "fromAlias": "my-main-account@myemail.com",
+            "toAlias": "my-other-account@myemail.com",
+            "amount": 0.65
         },
         "url": {
             "uri": "https://some.endpoint.com/hello",
@@ -110,6 +122,86 @@ Some examples for a payment notification (callback) received from bunq:
 }
 ```
 
+## Actions
+
+### payment
+
+Makes a payment to the specified counterparty. To use this action in conjuction to `Bunq.callbacks`, you **must** define data filters for the incoming callbacks.
+
+```json
+{
+    "fromAlias": "string or number, source account, defaults to main account",
+    "toAlias": "string or number, target account",
+    "toName": "string, mandatory if sending to IBAN",
+    "description": "string",
+    "amount": "number",
+    "currency": "string, defaults to EUR",
+    "draft": "boolean, defaults to value of global settings",
+    "notes": "string or string[]"
+}
+```
+
+List of all available options at https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html
+
+### balanceTransfer
+
+Transfer a percentage of the balance from one bunq account to another. It expects the same options as `payment` above, with the **important difference** that the amount represents the percentage (in decimal) of the balance to be transferred, from 0.001 (0.1%) to 1 (100%).
+
+```json
+{
+    "fromAlias": "string or number, source account, defaults to main account",
+    "toAlias": "string or number, target account",
+    "toName": "string, mandatory if sending to IBAN",
+    "description": "string",
+    "amount": "number, from 0.001 to 1",
+    "currency": "string, defaults to EUR",
+    "draft": "boolean, defaults to value of global settings",
+    "notes": "string or string[]"
+}
+```
+
+### url
+
+Calls the specified URL. If you define it as a simple string, it will POST the data passed on the event to the specified URL. Or you can set the full options, according to the `request` module.
+
+```json
+{
+    "uri": "string, full URL to the endpoint including https://",
+    "method": "defaults to POST",
+    "json": "boolean, defaults to true"
+}
+```
+
+List of all available options at https://www.npmjs.com/package/request#requestoptions-callback
+
+### email
+
+Sends an email.
+
+```json
+{
+    "subject": "string",
+    "message": "string",
+    "from": "string, defaults to user's email",
+    "to": "string, target email"
+}
+```
+
+List of all available options at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
+
+### push
+
+Sends a push notification.
+
+```json
+{
+    "subject": "string",
+    "message": "string"
+}
+```
+
+List of all available options at https://jarbunq.devv.com/interfaces/_types_.pushnotificationoptions.html
+
 ## Events
 
 Below you'll find a list of events triggered by Jarbunq that you can listen to and trigger actions.
@@ -120,8 +212,8 @@ When Jarbunq receives a notification from bunq, mostly for payments and card tra
 
 ```json
 {
-    "type": "string",
-    "eventType": "string",
+    "type": "string, for instance PAYMENT",
+    "eventType": "string, for instance MUTATION_RECEIVED or MUTATION_CREATED",
     "description": "string",
     "dateCreated": "date",
     "dateUpdated": "date, usually right after the dateCreated",
@@ -209,69 +301,6 @@ When Strava access tokens are refreshed.
 ### Strava.payForActivities
 
 When a payment is made for Strava activities.
-
-## Actions
-
-### payment
-
-Makes a payment to the specified counterparty. To use this action in conjuction to `Bunq.callbacks`, you **must** deefine data filters for the incoming callbacks.
-
-```json
-{
-    "fromAlias": "string or number, source account, defaults to main account",
-    "toAlias": "string or number, target account",
-    "toName": "string, mandatory if sending to IBAN",
-    "description": "string",
-    "amount": "number",
-    "currency": "string, defaults to EUR",
-    "draft": "boolean, defaults to value of global settings",
-    "notes": "string or string[]"
-}
-```
-
-List of all available options at https://jarbunq.devv.com/interfaces/_types_.paymentoptions.html
-
-### url
-
-Calls the specified URL. If you define it as a simple string, it will POST the data passed on the event to the specified URL. Or you can set the full options, according to the `request` module.
-
-```json
-{
-    "uri": "string, full URL to the endpoint including https://",
-    "method": "defaults to POST",
-    "json": "boolean, defaults to true"
-}
-```
-
-List of all available options at https://www.npmjs.com/package/request#requestoptions-callback
-
-### email
-
-Sends an email.
-
-```json
-{
-    "subject": "string",
-    "message": "string",
-    "from": "string, defaults to user's email",
-    "to": "string, target email"
-}
-```
-
-List of all available options at https://jarbunq.devv.com/interfaces/_types_.emailnotificationoptions.html
-
-### push
-
-Sends a push notification.
-
-```json
-{
-    "subject": "string",
-    "message": "string"
-}
-```
-
-List of all available options at https://jarbunq.devv.com/interfaces/_types_.pushnotificationoptions.html
 
 ## Avoiding cascading events
 
