@@ -120,7 +120,8 @@ When Jarbunq receives a notification from bunq, mostly for payments and card tra
 
 ```json
 {
-    "category": "string",
+    "type": "string",
+    "eventType": "string",
     "description": "string",
     "dateCreated": "date",
     "dateUpdated": "date, usually right after the dateCreated",
@@ -131,12 +132,11 @@ When Jarbunq receives a notification from bunq, mostly for payments and card tra
     "originalCurrency": "string",
     "feeAmount": "number",
     "feeCurrency": "string",
-    "eventType": "string",
     "accountId": "number, the monetary account ID",
     "cardId": "number, the user card ID (not the credit card number!)",
     "cardType": "string, type of card (MAESTRO, MASTERCARD, MASTERCARD_VIRTUAL etc)",
     "cardLabel": "string, label or description assigned to the card",
-    "clearingStatus": "string, payment clearing status",
+    "status": "string, payment / clearing status",
     "location": "string, city or location details"
 }
 ```
