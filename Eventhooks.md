@@ -160,6 +160,8 @@ Transfer a percentage of the balance from one bunq account to another. It expect
 }
 ```
 
+Please note that the `balanceTransfer` behaviour depends on the event being triggered. When coupled with a `Bunq.callback` event, it will get the account balance right before the balance mutation (using the payment / mutation / balance values from the callback itself). For all other events, it will query the current balance of the account in real time.
+
 ### url
 
 Calls the specified URL. If you define it as a simple string, it will POST the data passed on the event to the specified URL. Or you can set the full options, according to the `request` module.
