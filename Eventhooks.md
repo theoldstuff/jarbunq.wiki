@@ -16,7 +16,6 @@ The concept is quite simple: you listen to events triggered on Jarbunq, and exec
             },
             "actions": [{
                 "balanceTransfer": {
-                    "fromAlias": "my-main-account@myemail.com",
                     "toAlias": "my-savings-account@myemail.com",
                     "description": "Remaining balance auto saving",
                     "amount": 0.9
@@ -56,9 +55,36 @@ The concept is quite simple: you listen to events triggered on Jarbunq, and exec
 
 On the sample above:
 
-- **Bunq.callback**: when you receive a payment containing "salary" on your "Main Account", transfer 90% of the remaining balance on that main account to your savings account, and send a push notification confirming that salary was received.
-- **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an automated payment of 10 EUR to the savings account, and send an email to the user with subject "Large payent made" and a summary of the payment as the message body.
+- **Bunq.callback**: when you receive a payment containing "salary" on your "Main Account", transfer 90% of the remaining balance to your savings account, and send a push notification confirming that salary was received.
+- **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an automated payment of 10 EUR from your main acount to the savings account, and send an email to the user with subject "Large payent made" and a summary of the payment as the message body.
 - **Strava.refreshToken**: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
+
+Some more examples:
+
+**Transfer from bike savings when purchasing from bike shops**
+
+```json
+{
+    "eventhooks": {
+        "Bunq.callback": [
+        {
+            "data": {
+                "eventType": "mutation_created",
+                "accountName": "Main Account",
+                "description": "bike"
+            },
+            "actions": [{
+                "balanceTransfer": {
+                    "fromAlias": "my-bike-account@myemail.com",
+                    "toAlias": "my-main-account@myemail.com",
+                    "description": "@@description",
+                    "amount": "@@amount"
+                }
+            }]
+        }]
+    }
+}
+```
 
 ## Defining eventhooks
 
