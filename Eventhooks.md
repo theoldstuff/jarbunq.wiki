@@ -59,33 +59,6 @@ On the sample above:
 - **Bunq.callback**: each payment created with the amount of 1000 EUR or higher, will trigger an automated payment of 10 EUR from your main acount to the savings account, and send an email to the user with subject "Large payent made" and a summary of the payment as the message body.
 - **Strava.refreshToken**: each time a new token is fetched from Strava, it will post the full token detais to the URL "https://my-home-automation/strava-is-working".
 
-Some more examples:
-
-**Transfer from bike savings when purchasing from bike shops**
-
-```json
-{
-    "eventhooks": {
-        "Bunq.callback": [
-        {
-            "data": {
-                "eventType": "mutation_created",
-                "accountName": "Main Account",
-                "description": "bike"
-            },
-            "actions": [{
-                "balanceTransfer": {
-                    "fromAlias": "my-bike-account@myemail.com",
-                    "toAlias": "my-main-account@myemail.com",
-                    "description": "@@description",
-                    "amount": "@@amount"
-                }
-            }]
-        }]
-    }
-}
-```
-
 ## Defining eventhooks
 
 Each eventhook must contain 2 properties: `data` and `actions`.
@@ -328,7 +301,7 @@ When Strava access tokens are refreshed.
 
 ### Strava.payForActivities
 
-When a payment is made for Strava activities.
+When a payment is made for Strava activities. Expects a [StravaPayment](https://jarbunq.devv.com/interfaces/_types_.stravapayment.html) object.
 
 ## Avoiding cascading events
 
@@ -361,3 +334,74 @@ Jarbunq has some safety measures in place to avoid duplicate payments by default
 Another common sample of (not really cascading) duplicates is regarding payment notifications. If you have `notification.events.paymentSuccess` set to true, you'll get push notifications for all sucessful payments made via Jarbunq. So if you have an eventhook with a `push` action, you'll end up receiving 2 notifications for the same payment, even thou their contents might be different.
 
 To sum up, you must be careful when setting up eventhooks filters to avoid cascading / looping events.
+
+## Additional samples
+
+Some more ideas and working examples:
+
+#### Transfer from bike savings when purchase description has "bike"**
+
+```json
+{
+    "eventhooks": {
+        "Bunq.callback": [
+        {
+            "data": {
+                "eventType": "mutation_created",
+                "accountName": "Main Account",
+                "description": "bike"
+            },
+            "actions": [{
+                "balanceTransfer": {
+                    "fromAlias": "my-bike-account@myemail.com",
+                    "toAlias": "my-main-account@myemail.com",
+                    "description": "@@description",
+                    "amount": "@@amount"
+                }
+            }]
+        }]
+    }
+}
+```
+
+#### Donation of 5 EUR for every flight ticket purchased
+
+```json
+{
+    "eventhooks": {
+        "Bunq.callback": [
+        {
+            "data": {
+                "eventType": "mutation_created",
+                "description": ["has", "easyjet", "ryanair", "lufthansa"]
+            },
+            "actions": [{
+                "payment": {
+                    "toAlias": "SOME-TREE-PLANTING-ORG-IBAN",
+                    "description": "Donation 123456",
+                    "amount": 5
+                }
+            }]
+        }]
+    }
+}
+```
+
+#### Notify Strava related payments to friend by email
+
+```json
+{
+    "eventhooks": {
+        "Strava.payForActivities": [
+        {
+            "actions": [{
+                "email": {
+                    "to": "my@friend.com",
+                    "subject": "My weekly Strava savings",
+                    "message": "@@"
+                }
+            }]
+        }]
+    }
+}
+```
