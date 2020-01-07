@@ -23,6 +23,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | app.auth.password | Password to authenticate on admin pages | |
 | | | |
 | amazon.paymentMultiplier | Multiply Amazon payment amounts by that value | 1 |
+| amazon.refundDays | Amazon refunds should be processed X days after email is received | 7 |
 | | | |
 | bunq.api.clientId | Required, the client ID of your bunq OAuth2 app | |
 | bunq.api.clientSecret  | Required, he client secret of your bunq OAuth2 app | |
