@@ -5,16 +5,20 @@ Jarbunq can auto save some money from your main account to your desired savings 
     "strava": {
         "payments": {
             "pricePerKm": 0.09,
-            "pricePerClimbedKm": 0.99
+            "pricePerClimbedKm": 1.19
         }
     }
 }
 ```
 
+#### A bit too much, no?
+
+The defaults of 9 cents per KM in distance and 1.19 EUR in elevation might be slightly high to some users. I am very diligent with bike and general equipment maintenance. If you don't mind going for dozens of thousands kilometers with the same chain, then you might very well lower these values on your private settings :-)
+
 ### Your Strava bunq account
 
 Make sure you have defined the alias of the account where you want to receive the savings. For example you could create a "Bike" account, give it the alias "my-name-bike@email.com", and then you add it to the `bunq.accounts.strava` key on your private settings, like:
-
+1170 + 56
 ```json
 {
     "bunq": {
