@@ -30,4 +30,4 @@ To use this feature, you'll need to define the target account for the Zalando in
 
 ### Additional options
 
-By default Jarbunq will create a draft payment for Zalando invoices 10 days after the email is received. You can customize the amount of days to wait before automatically creating this draft payment by changing the value of `settings.zalando.autoScheduleDays`. If you wish to disable this feature, simply set `autoScheduleDays` to false or null.
+By default Jarbunq will create a draft payment for Zalando invoices 8 days after the email is received. You can customize the amount of days to wait before automatically creating this draft payment by changing the value of `settings.zalando.autoScheduleDays`. If you wish to disable this feature, simply set `autoScheduleDays` to false or null.
