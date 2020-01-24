@@ -73,6 +73,7 @@ It's highly recommended that you use 2FA on your internet accounts. This is alre
 
 Once you enable 2FA, you'll have to generate an `app password` that will be used by Jarbunq to connect to your IMAP email accounts. For more info about app passwords:
 
-- [Gmail](https://support.google.com/accounts/answer/185833)
 - [Yahoo](https://help.yahoo.com/kb/SLN15241.html)
 - [Outlook](https://support.microsoft.com/en-gb/help/12409/microsoft-account-app-passwords-and-two-step-verification)
+
+Please note that Google has now deprecated app passwords for IMAP.
