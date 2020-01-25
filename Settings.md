@@ -41,7 +41,7 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | bunq.disablePayments | Set to true to disable payments altogether | false |
 | bunq.draftPayment | Use draft payments by default (needs user confirmation on the app) | false |
 | bunq.maxPaymentAmount | Maximum allowed value for any payment made | 800 |
-| bunq.minBalance | Minimum allowed balance on a target account | 1 |
+| bunq.minBalance | Minimum allowed balance on a source bunq accounts | 0 |
 | bunq.callbacks.enabled | Enable payment / transaction notifications from bunq to Jarbunq | true |
 | bunq.callbacks.saveRaw | Save full original callback body (as .rawBody) on the database | false |
 | | | |
