@@ -1,7 +1,7 @@
 
 # amazon-de-refund
 
-The `amazon-de-refund` email action will parse incoming order refunds from Amazon.de (in English), and ask to transfer the refund amount from the "amazon" account to your main account, as a draft payment.
+The `amazon-de-refund` email action will parse incoming order refunds from Amazon.de (in English), and ask to transfer the refund amount from the "amazon" account to your main account, as a draft payment. By default refunds will be processed 8 days after the email is received, you can change this value on `settings.amazon.refundDays` or set to 0 to process refunds straight away.
 
 ### Default configuration
 
