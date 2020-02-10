@@ -54,7 +54,8 @@ Below you'll find a table with the most relevant settings. Settings styled in it
 | email.to | The default destination address of emails sent | |
 | email.markAsRead | Mark processed messages as read | true |
 | email.weeklyReports | Send weekly payment reports to account owner | true |
-| *email.checkSecurity* | *Check email headers for SPF / DKIM before processing* | *true* |
+| *email.checkSecurity* | *Check email headers for SPF / DKIM / DMARC before processing* | *true* |
+| *email.checkHeaders* | *Check additional headers, defined as key/value pairs* | *null* |
 | *email.fetchHours* | *Fetch emails from the last X hours when starting the app* | *24* |
 | *email.maxRetry* | *How many times should the client try to connect before aborting?* | *5* |
 | *email.retryInterval* | *Retry after X milliseconds when fetching emails fails* | *120000* |
