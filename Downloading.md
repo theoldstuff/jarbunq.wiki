@@ -1,4 +1,4 @@
-First step is to download Jarbunq to the environment where you plan to have it running:
+First step is to download Jarbunq to the environment where you plan to have it running. Using GIT:
 
     $ git clone git@github.com:igoramadas/jarbunq.git
 
