@@ -1,6 +1,6 @@
 * **[Home](https://github.com/igoramadas/jarbunq/wiki)**
 
-- [Downloading the code](https://github.com/igoramadas/jarbunq/wiki/Downloading-the-code)
+- [Downloading](https://github.com/igoramadas/jarbunq/wiki/Downloading)
 - [OAuth2 and API key](https://github.com/igoramadas/jarbunq/wiki/OAuth2-and-API-key)
 - [Settings](https://github.com/igoramadas/jarbunq/wiki/Settings)
     - [Email accounts](https://github.com/igoramadas/jarbunq/wiki/Settings:-email-accounts)
