@@ -8,7 +8,6 @@
 - [Email Actions](https://github.com/igoramadas/jarbunq/wiki/Email-Actions)
     - [Amazon.de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de)
     - [Amazon.de refunds](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de-refund)
-    - [LBB](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-lbb)
     - [Zalando.de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-zalando-de)
     - [Generic](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-generic)
 - [Strava features](https://github.com/igoramadas/jarbunq/wiki/Strava-features)
