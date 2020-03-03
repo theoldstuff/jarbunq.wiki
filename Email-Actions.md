@@ -7,7 +7,6 @@ It comes with a few default email actions and you can also create your own. Some
 - **[amazon-de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de)** Order confirmations from Amazon.de
 - **[amazon-de-refund](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-de-refund)** Order refunds from Amazon.de
 - **[amazon-pay](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-amazon-pay)** Payment confirmations from Amazon Pay
-- **[lbb](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-lbb)** Bill email notifications from LBB (Amazon's Credit Card provider)
 - **[zalando-de](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-zalando-de)** Order confirmations from Zalando.de to be paid via invoice
 - **[generic](https://github.com/igoramadas/jarbunq/wiki/Email-Action:-generic)** Generic email action
 
