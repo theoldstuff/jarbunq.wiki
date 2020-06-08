@@ -18,7 +18,6 @@ The defaults of 9 cents per KM in distance and 1.19 EUR in elevation might be sl
 ### Your Strava bunq account
 
 Make sure you have defined the alias of the account where you want to receive the savings. For example you could create a "Bike" account, give it the alias "my-name-bike@email.com", and then you add it to the `bunq.accounts.strava` key on your private settings, like:
-1170 + 56
 ```json
 {
     "bunq": {
